@@ -1,0 +1,6703 @@
+레이크사이드 파크 1.4 · 검증 기록
+
+정직한 판정: 아직 판매 가능하지 않음.
+자동 가속 시뮬레이션과 실제 사람의 장시간 플레이를 구분합니다. 아래 완료 시간은 게임 시계이며 건설/고민 시간은 제외됩니다.
+
+1. 다시 여는 호숫가 | 670초 | 하차 105 | 평점 87 | 현금 2851 | 부채 0 | 
+2. 절벽 우체국 | 1821초 | 하차 306 | 평점 94 | 현금 4944 | 부채 1400 | 
+3. 비 오는 바닷가 | 1526초 | 하차 257 | 평점 94 | 현금 7748 | 부채 500 | prices+1, coaster 8
+4. 막차가 떠난 유원지 | 3900초 | 하차 621 | 평점 87 | 현금 4664 | 부채 0 | prices+2, coaster 10; 500 repayment above reserve
+5. 숲속 가족 축제 | 2677초 | 하차 457 | 평점 92 | 현금 12739 | 부채 700 | prices+1, coaster 8
+6. 겨울 호수의 불빛 | 4287초 | 하차 552 | 평점 91 | 현금 9093 | 부채 1546 | prices+2, coaster 10
+7. 오래된 정원 박람회 | 3829초 | 하차 650 | 평점 97 | 현금 13362 | 부채 800 | prices+1, coaster 8
+8. 여덟 호수의 약속 | 6254초 | 하차 907 | 평점 94 | 현금 14811 | 부채 0 | prices+2, coaster 10; 500 repayment above reserve; month10 themes3300; month17 refurbishment1980
+
+합계24964초 =6시간56분4초 (1배속 게임 시계). 4배속이면 약1시간44분. 20시간의 재미를 보장하지 않습니다.
+
+실패에서 배운 점: 바닷가 기본 요금은 3개월 흑자 실패. 부채/겨울/마지막 공원은 첫 가격 정책에서 기한 실패. 요금·상환·테마 재투자·갱신을 바꾼 새 시도는 통과. 화장실 유료 요금 거절과 2편성 휴장 교착을 수정했습니다. 월별 실제 수치는 JSON 기록을 참조하세요.
+
+재현 자료(JSON)
+{
+  "build": "1.4 Block & Bank",
+  "checkedAt": "2026-12-01T04:30:18.812Z",
+  "source": "https://changejang.github.io/lakeside-park/",
+  "baseCommit": "a8875330d2aad3e2d77f6419680bbfa1837c5133",
+  "method": "Accelerated deterministic simulation of independent fresh scenario starts; no completion/rider/rating/revenue fixtures. Initial cash/debt/terrain/path rules reproduced. Safety animation timer advanced after physics calculated. Not real-time human play, not sequential unlock traversal.",
+  "html": {
+    "bytes": 243219,
+    "sha256": "14b7e5ac6c55df830960b31253e1e5db64104084260e1aea9e984850455922b3"
+  },
+  "campaign": [
+    {
+      "park": 0,
+      "setup": {
+        "park": 0,
+        "name": "다시 여는 호숫가",
+        "cash": 2460,
+        "issue": "",
+        "test": {
+          "ok": true,
+          "ex": 3.852199622160289,
+          "intensity": 3.9872836473532
+        },
+        "open": true,
+        "decisions": [
+          "drink@4,2",
+          "snack@5,2",
+          "toilet@6,2"
+        ],
+        "initialDebt": 0
+      },
+      "decisions": [],
+      "rows": [
+        {
+          "tick": 6000,
+          "seconds": 300,
+          "month": 2,
+          "cash": 2301,
+          "profit": -159,
+          "rating": 85,
+          "riders": 33,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 2
+        },
+        {
+          "tick": 12000,
+          "seconds": 600,
+          "month": 3,
+          "cash": 2522,
+          "profit": 221,
+          "rating": 88,
+          "riders": 89,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 2
+        },
+        {
+          "tick": 13400,
+          "seconds": 670,
+          "month": 3,
+          "cash": 2851,
+          "profit": 221,
+          "rating": 87,
+          "riders": 105,
+          "complete": true,
+          "failed": false,
+          "debt": 0,
+          "types": 2
+        }
+      ],
+      "utilization": [
+        {
+          "type": "carousel",
+          "count": 161,
+          "served": 0,
+          "paid": 507
+        },
+        {
+          "type": "coaster",
+          "count": 105,
+          "served": 0,
+          "paid": 678
+        },
+        {
+          "type": "drink",
+          "count": 0,
+          "served": 204,
+          "paid": 816
+        },
+        {
+          "type": "snack",
+          "count": 0,
+          "served": 116,
+          "paid": 812
+        },
+        {
+          "type": "toilet",
+          "count": 0,
+          "served": 65,
+          "paid": 0
+        }
+      ],
+      "error": ""
+    },
+    {
+      "park": 1,
+      "setup": {
+        "park": 1,
+        "name": "절벽 우체국",
+        "cash": 4445,
+        "issue": "",
+        "test": {
+          "ok": true,
+          "ex": 6.273379479281585,
+          "intensity": 6.5750606920411645
+        },
+        "open": true,
+        "decisions": [
+          "drink@4,2",
+          "snack@5,2",
+          "toilet@6,2",
+          "balloon@20,2"
+        ],
+        "initialDebt": 2000
+      },
+      "decisions": [],
+      "rows": [
+        {
+          "tick": 6000,
+          "seconds": 300,
+          "month": 2,
+          "cash": 4145,
+          "profit": -200,
+          "rating": 85,
+          "riders": 34,
+          "complete": false,
+          "failed": false,
+          "debt": 1900,
+          "types": 3
+        },
+        {
+          "tick": 12000,
+          "seconds": 600,
+          "month": 3,
+          "cash": 4449,
+          "profit": 404,
+          "rating": 93,
+          "riders": 90,
+          "complete": false,
+          "failed": false,
+          "debt": 1800,
+          "types": 3
+        },
+        {
+          "tick": 18000,
+          "seconds": 900,
+          "month": 4,
+          "cash": 4480,
+          "profit": 131,
+          "rating": 93,
+          "riders": 138,
+          "complete": false,
+          "failed": false,
+          "debt": 1700,
+          "types": 3
+        },
+        {
+          "tick": 24000,
+          "seconds": 1200,
+          "month": 5,
+          "cash": 4646,
+          "profit": 266,
+          "rating": 91,
+          "riders": 194,
+          "complete": false,
+          "failed": false,
+          "debt": 1600,
+          "types": 3
+        },
+        {
+          "tick": 30000,
+          "seconds": 1500,
+          "month": 6,
+          "cash": 4811,
+          "profit": 265,
+          "rating": 94,
+          "riders": 250,
+          "complete": false,
+          "failed": false,
+          "debt": 1500,
+          "types": 3
+        },
+        {
+          "tick": 36000,
+          "seconds": 1800,
+          "month": 7,
+          "cash": 4901,
+          "profit": 190,
+          "rating": 90,
+          "riders": 298,
+          "complete": false,
+          "failed": false,
+          "debt": 1400,
+          "types": 2
+        },
+        {
+          "tick": 36420,
+          "seconds": 1821,
+          "month": 7,
+          "cash": 4944,
+          "profit": 190,
+          "rating": 94,
+          "riders": 306,
+          "complete": true,
+          "failed": false,
+          "debt": 1400,
+          "types": 3
+        }
+      ],
+      "utilization": [
+        {
+          "type": "carousel",
+          "count": 545,
+          "served": 0,
+          "paid": 1659
+        },
+        {
+          "type": "coaster",
+          "count": 306,
+          "served": 0,
+          "paid": 1836
+        },
+        {
+          "type": "drink",
+          "count": 0,
+          "served": 694,
+          "paid": 2776
+        },
+        {
+          "type": "snack",
+          "count": 0,
+          "served": 406,
+          "paid": 2842
+        },
+        {
+          "type": "toilet",
+          "count": 0,
+          "served": 280,
+          "paid": 0
+        },
+        {
+          "type": "balloon",
+          "count": 380,
+          "served": 0,
+          "paid": 1552
+        }
+      ],
+      "error": ""
+    },
+    {
+      "park": 2,
+      "setup": {
+        "park": 2,
+        "name": "비 오는 바닷가",
+        "cash": 6510,
+        "issue": "",
+        "test": {
+          "ok": true,
+          "ex": 3.852199622160289,
+          "intensity": 3.9872836473532
+        },
+        "open": true,
+        "decisions": [
+          "drink@4,2",
+          "snack@5,2",
+          "toilet@6,2",
+          "balloon@20,2",
+          "train@4,4"
+        ],
+        "initialDebt": 1000
+      },
+      "decisions": [
+        "prices+1, coaster 8"
+      ],
+      "rows": [
+        {
+          "tick": 6000,
+          "seconds": 300,
+          "month": 2,
+          "cash": 6053,
+          "profit": -357,
+          "rating": 85,
+          "riders": 33,
+          "complete": false,
+          "failed": false,
+          "debt": 900,
+          "types": 4
+        },
+        {
+          "tick": 12000,
+          "seconds": 600,
+          "month": 3,
+          "cash": 6513,
+          "profit": 560,
+          "rating": 90,
+          "riders": 89,
+          "complete": false,
+          "failed": false,
+          "debt": 800,
+          "types": 4
+        },
+        {
+          "tick": 18000,
+          "seconds": 900,
+          "month": 4,
+          "cash": 6894,
+          "profit": 481,
+          "rating": 88,
+          "riders": 145,
+          "complete": false,
+          "failed": false,
+          "debt": 700,
+          "types": 4
+        },
+        {
+          "tick": 24000,
+          "seconds": 1200,
+          "month": 5,
+          "cash": 7275,
+          "profit": 481,
+          "rating": 85,
+          "riders": 193,
+          "complete": false,
+          "failed": false,
+          "debt": 600,
+          "types": 4
+        },
+        {
+          "tick": 30000,
+          "seconds": 1500,
+          "month": 6,
+          "cash": 7535,
+          "profit": 360,
+          "rating": 89,
+          "riders": 249,
+          "complete": false,
+          "failed": false,
+          "debt": 500,
+          "types": 4
+        },
+        {
+          "tick": 30520,
+          "seconds": 1526,
+          "month": 6,
+          "cash": 7748,
+          "profit": 360,
+          "rating": 94,
+          "riders": 257,
+          "complete": true,
+          "failed": false,
+          "debt": 500,
+          "types": 4
+        }
+      ],
+      "utilization": [
+        {
+          "type": "carousel",
+          "count": 411,
+          "served": 0,
+          "paid": 1676
+        },
+        {
+          "type": "coaster",
+          "count": 257,
+          "served": 0,
+          "paid": 2120
+        },
+        {
+          "type": "drink",
+          "count": 0,
+          "served": 556,
+          "paid": 2780
+        },
+        {
+          "type": "snack",
+          "count": 0,
+          "served": 324,
+          "paid": 2592
+        },
+        {
+          "type": "toilet",
+          "count": 0,
+          "served": 222,
+          "paid": 222
+        },
+        {
+          "type": "balloon",
+          "count": 290,
+          "served": 0,
+          "paid": 1490
+        },
+        {
+          "type": "train",
+          "count": 113,
+          "served": 0,
+          "paid": 590
+        }
+      ],
+      "error": ""
+    },
+    {
+      "park": 3,
+      "setup": {
+        "park": 3,
+        "name": "막차가 떠난 유원지",
+        "cash": 7210,
+        "issue": "",
+        "test": {
+          "ok": true,
+          "ex": 3.852199622160289,
+          "intensity": 3.9872836473532
+        },
+        "open": true,
+        "decisions": [
+          "drink@4,2",
+          "snack@5,2",
+          "toilet@6,2",
+          "balloon@20,2",
+          "train@4,4",
+          "bumper@8,4"
+        ],
+        "initialDebt": 12000
+      },
+      "decisions": [
+        "prices+2, coaster 10",
+        "500 repayment above reserve"
+      ],
+      "rows": [
+        {
+          "tick": 6000,
+          "seconds": 300,
+          "month": 2,
+          "cash": 1556,
+          "profit": -374,
+          "rating": 84,
+          "riders": 33,
+          "complete": false,
+          "failed": false,
+          "debt": 6720,
+          "types": 5
+        },
+        {
+          "tick": 12000,
+          "seconds": 600,
+          "month": 3,
+          "cash": 2447,
+          "profit": 1160,
+          "rating": 90,
+          "riders": 89,
+          "complete": false,
+          "failed": false,
+          "debt": 6451,
+          "types": 5
+        },
+        {
+          "tick": 18000,
+          "seconds": 900,
+          "month": 4,
+          "cash": 3350,
+          "profit": 1161,
+          "rating": 91,
+          "riders": 137,
+          "complete": false,
+          "failed": false,
+          "debt": 6193,
+          "types": 5
+        },
+        {
+          "tick": 24000,
+          "seconds": 1200,
+          "month": 5,
+          "cash": 3136,
+          "profit": 994,
+          "rating": 87,
+          "riders": 193,
+          "complete": false,
+          "failed": false,
+          "debt": 4985,
+          "types": 5
+        },
+        {
+          "tick": 30000,
+          "seconds": 1500,
+          "month": 6,
+          "cash": 2674,
+          "profit": 697,
+          "rating": 89,
+          "riders": 249,
+          "complete": false,
+          "failed": false,
+          "debt": 3826,
+          "types": 5
+        },
+        {
+          "tick": 36000,
+          "seconds": 1800,
+          "month": 7,
+          "cash": 3021,
+          "profit": 980,
+          "rating": 88,
+          "riders": 297,
+          "complete": false,
+          "failed": false,
+          "debt": 3193,
+          "types": 5
+        },
+        {
+          "tick": 42000,
+          "seconds": 2100,
+          "month": 8,
+          "cash": 2889,
+          "profit": 968,
+          "rating": 87,
+          "riders": 353,
+          "complete": false,
+          "failed": false,
+          "debt": 2093,
+          "types": 5
+        },
+        {
+          "tick": 48000,
+          "seconds": 2400,
+          "month": 9,
+          "cash": 3051,
+          "profit": 762,
+          "rating": 86,
+          "riders": 409,
+          "complete": false,
+          "failed": false,
+          "debt": 1493,
+          "types": 5
+        },
+        {
+          "tick": 54000,
+          "seconds": 2700,
+          "month": 10,
+          "cash": 2416,
+          "profit": 465,
+          "rating": 85,
+          "riders": 454,
+          "complete": false,
+          "failed": false,
+          "debt": 393,
+          "types": 5
+        },
+        {
+          "tick": 60000,
+          "seconds": 3000,
+          "month": 11,
+          "cash": 3183,
+          "profit": 867,
+          "rating": 91,
+          "riders": 499,
+          "complete": false,
+          "failed": false,
+          "debt": 293,
+          "types": 5
+        },
+        {
+          "tick": 66000,
+          "seconds": 3300,
+          "month": 12,
+          "cash": 3903,
+          "profit": 820,
+          "rating": 85,
+          "riders": 538,
+          "complete": false,
+          "failed": false,
+          "debt": 193,
+          "types": 5
+        },
+        {
+          "tick": 72000,
+          "seconds": 3600,
+          "month": 13,
+          "cash": 4443,
+          "profit": 640,
+          "rating": 91,
+          "riders": 578,
+          "complete": false,
+          "failed": false,
+          "debt": 93,
+          "types": 5
+        },
+        {
+          "tick": 78000,
+          "seconds": 3900,
+          "month": 14,
+          "cash": 4664,
+          "profit": 314,
+          "rating": 87,
+          "riders": 621,
+          "complete": true,
+          "failed": false,
+          "debt": 0,
+          "types": 5
+        }
+      ],
+      "utilization": [
+        {
+          "type": "carousel",
+          "count": 669,
+          "served": 0,
+          "paid": 3355
+        },
+        {
+          "type": "coaster",
+          "count": 621,
+          "served": 0,
+          "paid": 6280
+        },
+        {
+          "type": "drink",
+          "count": 0,
+          "served": 1437,
+          "paid": 8622
+        },
+        {
+          "type": "snack",
+          "count": 0,
+          "served": 855,
+          "paid": 7695
+        },
+        {
+          "type": "toilet",
+          "count": 0,
+          "served": 684,
+          "paid": 1368
+        },
+        {
+          "type": "balloon",
+          "count": 657,
+          "served": 0,
+          "paid": 3990
+        },
+        {
+          "type": "train",
+          "count": 297,
+          "served": 0,
+          "paid": 1812
+        },
+        {
+          "type": "bumper",
+          "count": 1089,
+          "served": 0,
+          "paid": 7707
+        }
+      ],
+      "error": ""
+    },
+    {
+      "park": 4,
+      "setup": {
+        "park": 4,
+        "name": "숲속 가족 축제",
+        "cash": 9410,
+        "issue": "",
+        "test": {
+          "ok": true,
+          "ex": 3.852199622160289,
+          "intensity": 3.9872836473532
+        },
+        "open": true,
+        "decisions": [
+          "drink@4,2",
+          "snack@5,2",
+          "toilet@6,2",
+          "balloon@20,2",
+          "train@4,4",
+          "bumper@8,4"
+        ],
+        "initialDebt": 1500
+      },
+      "decisions": [
+        "prices+1, coaster 8"
+      ],
+      "rows": [
+        {
+          "tick": 6000,
+          "seconds": 300,
+          "month": 2,
+          "cash": 8844,
+          "profit": -466,
+          "rating": 83,
+          "riders": 33,
+          "complete": false,
+          "failed": false,
+          "debt": 1400,
+          "types": 5
+        },
+        {
+          "tick": 12000,
+          "seconds": 600,
+          "month": 3,
+          "cash": 9240,
+          "profit": 496,
+          "rating": 92,
+          "riders": 81,
+          "complete": false,
+          "failed": false,
+          "debt": 1300,
+          "types": 5
+        },
+        {
+          "tick": 18000,
+          "seconds": 900,
+          "month": 4,
+          "cash": 9696,
+          "profit": 556,
+          "rating": 88,
+          "riders": 137,
+          "complete": false,
+          "failed": false,
+          "debt": 1200,
+          "types": 5
+        },
+        {
+          "tick": 24000,
+          "seconds": 1200,
+          "month": 5,
+          "cash": 9751,
+          "profit": 155,
+          "rating": 93,
+          "riders": 193,
+          "complete": false,
+          "failed": false,
+          "debt": 1100,
+          "types": 5
+        },
+        {
+          "tick": 30000,
+          "seconds": 1500,
+          "month": 6,
+          "cash": 10085,
+          "profit": 434,
+          "rating": 93,
+          "riders": 241,
+          "complete": false,
+          "failed": false,
+          "debt": 1000,
+          "types": 5
+        },
+        {
+          "tick": 36000,
+          "seconds": 1800,
+          "month": 7,
+          "cash": 10458,
+          "profit": 473,
+          "rating": 90,
+          "riders": 297,
+          "complete": false,
+          "failed": false,
+          "debt": 900,
+          "types": 5
+        },
+        {
+          "tick": 42000,
+          "seconds": 2100,
+          "month": 8,
+          "cash": 10830,
+          "profit": 472,
+          "rating": 91,
+          "riders": 353,
+          "complete": false,
+          "failed": false,
+          "debt": 800,
+          "types": 5
+        },
+        {
+          "tick": 48000,
+          "seconds": 2400,
+          "month": 9,
+          "cash": 10586,
+          "profit": -144,
+          "rating": 92,
+          "riders": 401,
+          "complete": false,
+          "failed": false,
+          "debt": 700,
+          "types": 5
+        },
+        {
+          "tick": 53540,
+          "seconds": 2677,
+          "month": 9,
+          "cash": 12739,
+          "profit": -144,
+          "rating": 92,
+          "riders": 457,
+          "complete": true,
+          "failed": false,
+          "debt": 700,
+          "types": 5
+        }
+      ],
+      "utilization": [
+        {
+          "type": "carousel",
+          "count": 410,
+          "served": 0,
+          "paid": 1652
+        },
+        {
+          "type": "coaster",
+          "count": 457,
+          "served": 0,
+          "paid": 3720
+        },
+        {
+          "type": "drink",
+          "count": 0,
+          "served": 1073,
+          "paid": 5365
+        },
+        {
+          "type": "snack",
+          "count": 0,
+          "served": 601,
+          "paid": 4808
+        },
+        {
+          "type": "toilet",
+          "count": 0,
+          "served": 457,
+          "paid": 457
+        },
+        {
+          "type": "balloon",
+          "count": 438,
+          "served": 0,
+          "paid": 2210
+        },
+        {
+          "type": "train",
+          "count": 173,
+          "served": 0,
+          "paid": 905
+        },
+        {
+          "type": "bumper",
+          "count": 729,
+          "served": 0,
+          "paid": 4446
+        }
+      ],
+      "error": ""
+    },
+    {
+      "park": 5,
+      "setup": {
+        "park": 5,
+        "name": "겨울 호수의 불빛",
+        "cash": 9810,
+        "issue": "",
+        "test": {
+          "ok": true,
+          "ex": 3.852199622160289,
+          "intensity": 3.9872836473532
+        },
+        "open": true,
+        "decisions": [
+          "drink@4,2",
+          "snack@5,2",
+          "toilet@6,2",
+          "balloon@20,2",
+          "train@4,4",
+          "bumper@8,4",
+          "swing@13,4"
+        ],
+        "initialDebt": 3000
+      },
+      "decisions": [
+        "prices+2, coaster 10"
+      ],
+      "rows": [
+        {
+          "tick": 6000,
+          "seconds": 300,
+          "month": 2,
+          "cash": 8854,
+          "profit": -836,
+          "rating": 93,
+          "riders": 16,
+          "complete": false,
+          "failed": false,
+          "debt": 2880,
+          "types": 6
+        },
+        {
+          "tick": 12000,
+          "seconds": 600,
+          "month": 3,
+          "cash": 9223,
+          "profit": 484,
+          "rating": 92,
+          "riders": 55,
+          "complete": false,
+          "failed": false,
+          "debt": 2765,
+          "types": 6
+        },
+        {
+          "tick": 18000,
+          "seconds": 900,
+          "month": 4,
+          "cash": 9360,
+          "profit": 248,
+          "rating": 91,
+          "riders": 99,
+          "complete": false,
+          "failed": false,
+          "debt": 2654,
+          "types": 6
+        },
+        {
+          "tick": 24000,
+          "seconds": 1200,
+          "month": 5,
+          "cash": 9510,
+          "profit": 256,
+          "rating": 90,
+          "riders": 143,
+          "complete": false,
+          "failed": false,
+          "debt": 2548,
+          "types": 6
+        },
+        {
+          "tick": 30000,
+          "seconds": 1500,
+          "month": 6,
+          "cash": 9605,
+          "profit": 197,
+          "rating": 90,
+          "riders": 180,
+          "complete": false,
+          "failed": false,
+          "debt": 2446,
+          "types": 6
+        },
+        {
+          "tick": 36000,
+          "seconds": 1800,
+          "month": 7,
+          "cash": 9824,
+          "profit": 319,
+          "rating": 93,
+          "riders": 221,
+          "complete": false,
+          "failed": false,
+          "debt": 2346,
+          "types": 6
+        },
+        {
+          "tick": 42000,
+          "seconds": 2100,
+          "month": 8,
+          "cash": 9690,
+          "profit": -34,
+          "rating": 91,
+          "riders": 262,
+          "complete": false,
+          "failed": false,
+          "debt": 2246,
+          "types": 6
+        },
+        {
+          "tick": 48000,
+          "seconds": 2400,
+          "month": 9,
+          "cash": 9721,
+          "profit": 131,
+          "rating": 94,
+          "riders": 300,
+          "complete": false,
+          "failed": false,
+          "debt": 2146,
+          "types": 6
+        },
+        {
+          "tick": 54000,
+          "seconds": 2700,
+          "month": 10,
+          "cash": 9488,
+          "profit": -133,
+          "rating": 92,
+          "riders": 327,
+          "complete": false,
+          "failed": false,
+          "debt": 2046,
+          "types": 6
+        },
+        {
+          "tick": 60000,
+          "seconds": 3000,
+          "month": 11,
+          "cash": 9430,
+          "profit": 42,
+          "rating": 90,
+          "riders": 376,
+          "complete": false,
+          "failed": false,
+          "debt": 1946,
+          "types": 6
+        },
+        {
+          "tick": 66000,
+          "seconds": 3300,
+          "month": 12,
+          "cash": 9173,
+          "profit": -157,
+          "rating": 91,
+          "riders": 422,
+          "complete": false,
+          "failed": false,
+          "debt": 1846,
+          "types": 6
+        },
+        {
+          "tick": 72000,
+          "seconds": 3600,
+          "month": 13,
+          "cash": 8931,
+          "profit": -142,
+          "rating": 89,
+          "riders": 466,
+          "complete": false,
+          "failed": false,
+          "debt": 1746,
+          "types": 6
+        },
+        {
+          "tick": 78000,
+          "seconds": 3900,
+          "month": 14,
+          "cash": 8644,
+          "profit": -187,
+          "rating": 92,
+          "riders": 502,
+          "complete": false,
+          "failed": false,
+          "debt": 1646,
+          "types": 6
+        },
+        {
+          "tick": 84000,
+          "seconds": 4200,
+          "month": 15,
+          "cash": 8416,
+          "profit": -128,
+          "rating": 90,
+          "riders": 537,
+          "complete": false,
+          "failed": false,
+          "debt": 1546,
+          "types": 6
+        },
+        {
+          "tick": 85740,
+          "seconds": 4287,
+          "month": 15,
+          "cash": 9093,
+          "profit": -128,
+          "rating": 91,
+          "riders": 552,
+          "complete": true,
+          "failed": false,
+          "debt": 1546,
+          "types": 6
+        }
+      ],
+      "utilization": [
+        {
+          "type": "carousel",
+          "count": 396,
+          "served": 0,
+          "paid": 1980
+        },
+        {
+          "type": "coaster",
+          "count": 552,
+          "served": 0,
+          "paid": 5520
+        },
+        {
+          "type": "drink",
+          "count": 0,
+          "served": 1287,
+          "paid": 7722
+        },
+        {
+          "type": "snack",
+          "count": 0,
+          "served": 777,
+          "paid": 6993
+        },
+        {
+          "type": "toilet",
+          "count": 0,
+          "served": 632,
+          "paid": 1264
+        },
+        {
+          "type": "balloon",
+          "count": 439,
+          "served": 0,
+          "paid": 2658
+        },
+        {
+          "type": "train",
+          "count": 185,
+          "served": 0,
+          "paid": 1146
+        },
+        {
+          "type": "bumper",
+          "count": 649,
+          "served": 0,
+          "paid": 4585
+        },
+        {
+          "type": "swing",
+          "count": 951,
+          "served": 0,
+          "paid": 6720
+        }
+      ],
+      "error": ""
+    },
+    {
+      "park": 6,
+      "setup": {
+        "park": 6,
+        "name": "오래된 정원 박람회",
+        "cash": 6310,
+        "issue": "",
+        "test": {
+          "ok": true,
+          "ex": 3.852199622160289,
+          "intensity": 3.9872836473532
+        },
+        "open": true,
+        "decisions": [
+          "drink@4,2",
+          "snack@5,2",
+          "toilet@6,2",
+          "balloon@20,2",
+          "train@4,4",
+          "bumper@8,4",
+          "swing@13,4",
+          "dark@16,4"
+        ],
+        "initialDebt": 2000
+      },
+      "decisions": [
+        "prices+1, coaster 8"
+      ],
+      "rows": [
+        {
+          "tick": 6000,
+          "seconds": 300,
+          "month": 2,
+          "cash": 5545,
+          "profit": -665,
+          "rating": 85,
+          "riders": 27,
+          "complete": false,
+          "failed": false,
+          "debt": 1900,
+          "types": 7
+        },
+        {
+          "tick": 12000,
+          "seconds": 600,
+          "month": 3,
+          "cash": 6141,
+          "profit": 696,
+          "rating": 93,
+          "riders": 83,
+          "complete": false,
+          "failed": false,
+          "debt": 1800,
+          "types": 7
+        },
+        {
+          "tick": 18000,
+          "seconds": 900,
+          "month": 4,
+          "cash": 7107,
+          "profit": 1066,
+          "rating": 95,
+          "riders": 131,
+          "complete": false,
+          "failed": false,
+          "debt": 1700,
+          "types": 7
+        },
+        {
+          "tick": 24000,
+          "seconds": 1200,
+          "month": 5,
+          "cash": 7732,
+          "profit": 725,
+          "rating": 95,
+          "riders": 187,
+          "complete": false,
+          "failed": false,
+          "debt": 1600,
+          "types": 7
+        },
+        {
+          "tick": 30000,
+          "seconds": 1500,
+          "month": 6,
+          "cash": 8163,
+          "profit": 531,
+          "rating": 95,
+          "riders": 235,
+          "complete": false,
+          "failed": false,
+          "debt": 1500,
+          "types": 7
+        },
+        {
+          "tick": 36000,
+          "seconds": 1800,
+          "month": 7,
+          "cash": 8693,
+          "profit": 630,
+          "rating": 93,
+          "riders": 291,
+          "complete": false,
+          "failed": false,
+          "debt": 1400,
+          "types": 7
+        },
+        {
+          "tick": 42000,
+          "seconds": 2100,
+          "month": 8,
+          "cash": 9379,
+          "profit": 786,
+          "rating": 97,
+          "riders": 347,
+          "complete": false,
+          "failed": false,
+          "debt": 1300,
+          "types": 7
+        },
+        {
+          "tick": 48000,
+          "seconds": 2400,
+          "month": 9,
+          "cash": 9602,
+          "profit": 323,
+          "rating": 96,
+          "riders": 395,
+          "complete": false,
+          "failed": false,
+          "debt": 1200,
+          "types": 7
+        },
+        {
+          "tick": 54000,
+          "seconds": 2700,
+          "month": 10,
+          "cash": 9934,
+          "profit": 432,
+          "rating": 92,
+          "riders": 451,
+          "complete": false,
+          "failed": false,
+          "debt": 1100,
+          "types": 7
+        },
+        {
+          "tick": 60000,
+          "seconds": 3000,
+          "month": 11,
+          "cash": 10253,
+          "profit": 419,
+          "rating": 97,
+          "riders": 499,
+          "complete": false,
+          "failed": false,
+          "debt": 1000,
+          "types": 7
+        },
+        {
+          "tick": 66000,
+          "seconds": 3300,
+          "month": 12,
+          "cash": 10747,
+          "profit": 594,
+          "rating": 93,
+          "riders": 555,
+          "complete": false,
+          "failed": false,
+          "debt": 900,
+          "types": 7
+        },
+        {
+          "tick": 72000,
+          "seconds": 3600,
+          "month": 13,
+          "cash": 10952,
+          "profit": 305,
+          "rating": 92,
+          "riders": 610,
+          "complete": false,
+          "failed": false,
+          "debt": 800,
+          "types": 7
+        },
+        {
+          "tick": 76580,
+          "seconds": 3829,
+          "month": 13,
+          "cash": 13362,
+          "profit": 305,
+          "rating": 97,
+          "riders": 650,
+          "complete": true,
+          "failed": false,
+          "debt": 800,
+          "types": 7
+        }
+      ],
+      "utilization": [
+        {
+          "type": "carousel",
+          "count": 410,
+          "served": 0,
+          "paid": 1640
+        },
+        {
+          "type": "coaster",
+          "count": 650,
+          "served": 0,
+          "paid": 5264
+        },
+        {
+          "type": "drink",
+          "count": 0,
+          "served": 2071,
+          "paid": 10355
+        },
+        {
+          "type": "snack",
+          "count": 0,
+          "served": 1173,
+          "paid": 9384
+        },
+        {
+          "type": "toilet",
+          "count": 0,
+          "served": 946,
+          "paid": 946
+        },
+        {
+          "type": "balloon",
+          "count": 468,
+          "served": 0,
+          "paid": 2350
+        },
+        {
+          "type": "train",
+          "count": 244,
+          "served": 0,
+          "paid": 1235
+        },
+        {
+          "type": "bumper",
+          "count": 888,
+          "served": 0,
+          "paid": 5328
+        },
+        {
+          "type": "swing",
+          "count": 1210,
+          "served": 0,
+          "paid": 7332
+        },
+        {
+          "type": "dark",
+          "count": 606,
+          "served": 0,
+          "paid": 4312
+        }
+      ],
+      "error": ""
+    },
+    {
+      "park": 7,
+      "setup": {
+        "park": 7,
+        "name": "여덟 호수의 약속",
+        "cash": 9010,
+        "issue": "",
+        "test": {
+          "ok": true,
+          "ex": 3.852199622160289,
+          "intensity": 3.9872836473532
+        },
+        "open": true,
+        "decisions": [
+          "drink@4,2",
+          "snack@5,2",
+          "toilet@6,2",
+          "balloon@20,2",
+          "train@4,4",
+          "bumper@8,4",
+          "swing@13,4",
+          "dark@16,4",
+          "junior@19,4"
+        ],
+        "initialDebt": 4500
+      },
+      "decisions": [
+        "prices+2, coaster 10",
+        "500 repayment above reserve",
+        "month10 themes3300",
+        "month17 refurbishment1980"
+      ],
+      "rows": [
+        {
+          "tick": 6000,
+          "seconds": 300,
+          "month": 2,
+          "cash": 3477,
+          "profit": -1033,
+          "rating": 84,
+          "riders": 26,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 12000,
+          "seconds": 600,
+          "month": 3,
+          "cash": 4297,
+          "profit": 820,
+          "rating": 87,
+          "riders": 68,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 18000,
+          "seconds": 900,
+          "month": 4,
+          "cash": 5374,
+          "profit": 1077,
+          "rating": 92,
+          "riders": 123,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 24000,
+          "seconds": 1200,
+          "month": 5,
+          "cash": 6150,
+          "profit": 776,
+          "rating": 88,
+          "riders": 164,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 30000,
+          "seconds": 1500,
+          "month": 6,
+          "cash": 6467,
+          "profit": 317,
+          "rating": 89,
+          "riders": 207,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 36000,
+          "seconds": 1800,
+          "month": 7,
+          "cash": 7426,
+          "profit": 959,
+          "rating": 93,
+          "riders": 253,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 42000,
+          "seconds": 2100,
+          "month": 8,
+          "cash": 8401,
+          "profit": 975,
+          "rating": 92,
+          "riders": 307,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 48000,
+          "seconds": 2400,
+          "month": 9,
+          "cash": 8919,
+          "profit": 518,
+          "rating": 90,
+          "riders": 350,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 54000,
+          "seconds": 2700,
+          "month": 10,
+          "cash": 9092,
+          "profit": 173,
+          "rating": 90,
+          "riders": 387,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 60000,
+          "seconds": 3000,
+          "month": 11,
+          "cash": 6538,
+          "profit": 746,
+          "rating": 92,
+          "riders": 433,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 66000,
+          "seconds": 3300,
+          "month": 12,
+          "cash": 7717,
+          "profit": 1179,
+          "rating": 91,
+          "riders": 473,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 72000,
+          "seconds": 3600,
+          "month": 13,
+          "cash": 8410,
+          "profit": 693,
+          "rating": 91,
+          "riders": 519,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 78000,
+          "seconds": 3900,
+          "month": 14,
+          "cash": 8762,
+          "profit": 352,
+          "rating": 93,
+          "riders": 561,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 84000,
+          "seconds": 4200,
+          "month": 15,
+          "cash": 9792,
+          "profit": 1030,
+          "rating": 88,
+          "riders": 615,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 90000,
+          "seconds": 4500,
+          "month": 16,
+          "cash": 10487,
+          "profit": 695,
+          "rating": 92,
+          "riders": 661,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 96000,
+          "seconds": 4800,
+          "month": 17,
+          "cash": 11092,
+          "profit": 605,
+          "rating": 90,
+          "riders": 703,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 102000,
+          "seconds": 5100,
+          "month": 18,
+          "cash": 9509,
+          "profit": 397,
+          "rating": 91,
+          "riders": 742,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 108000,
+          "seconds": 5400,
+          "month": 19,
+          "cash": 10399,
+          "profit": 890,
+          "rating": 90,
+          "riders": 781,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 114000,
+          "seconds": 5700,
+          "month": 20,
+          "cash": 11112,
+          "profit": 713,
+          "rating": 88,
+          "riders": 824,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 120000,
+          "seconds": 6000,
+          "month": 21,
+          "cash": 11761,
+          "profit": 649,
+          "rating": 86,
+          "riders": 862,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 125080,
+          "seconds": 6254,
+          "month": 21,
+          "cash": 14811,
+          "profit": 649,
+          "rating": 94,
+          "riders": 907,
+          "complete": true,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        }
+      ],
+      "utilization": [
+        {
+          "type": "carousel",
+          "count": 477,
+          "served": 0,
+          "paid": 2405
+        },
+        {
+          "type": "coaster",
+          "count": 907,
+          "served": 0,
+          "paid": 9150
+        },
+        {
+          "type": "drink",
+          "count": 0,
+          "served": 3003,
+          "paid": 18018
+        },
+        {
+          "type": "snack",
+          "count": 0,
+          "served": 1814,
+          "paid": 16326
+        },
+        {
+          "type": "toilet",
+          "count": 0,
+          "served": 1502,
+          "paid": 3004
+        },
+        {
+          "type": "balloon",
+          "count": 606,
+          "served": 0,
+          "paid": 3660
+        },
+        {
+          "type": "train",
+          "count": 343,
+          "served": 0,
+          "paid": 2088
+        },
+        {
+          "type": "bumper",
+          "count": 965,
+          "served": 0,
+          "paid": 6818
+        },
+        {
+          "type": "swing",
+          "count": 1903,
+          "served": 0,
+          "paid": 13377
+        },
+        {
+          "type": "dark",
+          "count": 832,
+          "served": 0,
+          "paid": 6720
+        },
+        {
+          "type": "junior",
+          "count": 1039,
+          "served": 0,
+          "paid": 8360
+        }
+      ],
+      "error": ""
+    }
+  ],
+  "earlierAttempts": [
+    {
+      "park": 1,
+      "rows": [
+        {
+          "tick": 6000,
+          "seconds": 300,
+          "month": 2,
+          "cash": 4145,
+          "profit": -200,
+          "rating": 85,
+          "riders": 34,
+          "complete": false,
+          "failed": false,
+          "debt": 1900,
+          "types": 3
+        },
+        {
+          "tick": 12000,
+          "seconds": 600,
+          "month": 3,
+          "cash": 4449,
+          "profit": 404,
+          "rating": 93,
+          "riders": 90,
+          "complete": false,
+          "failed": false,
+          "debt": 1800,
+          "types": 3
+        },
+        {
+          "tick": 18000,
+          "seconds": 900,
+          "month": 4,
+          "cash": 4480,
+          "profit": 131,
+          "rating": 93,
+          "riders": 138,
+          "complete": false,
+          "failed": false,
+          "debt": 1700,
+          "types": 3
+        },
+        {
+          "tick": 24000,
+          "seconds": 1200,
+          "month": 5,
+          "cash": 4646,
+          "profit": 266,
+          "rating": 91,
+          "riders": 194,
+          "complete": false,
+          "failed": false,
+          "debt": 1600,
+          "types": 3
+        },
+        {
+          "tick": 30000,
+          "seconds": 1500,
+          "month": 6,
+          "cash": 4811,
+          "profit": 265,
+          "rating": 94,
+          "riders": 250,
+          "complete": false,
+          "failed": false,
+          "debt": 1500,
+          "types": 3
+        },
+        {
+          "tick": 36000,
+          "seconds": 1800,
+          "month": 7,
+          "cash": 4901,
+          "profit": 190,
+          "rating": 90,
+          "riders": 298,
+          "complete": false,
+          "failed": false,
+          "debt": 1400,
+          "types": 2
+        },
+        {
+          "tick": 36420,
+          "seconds": 1821,
+          "month": 7,
+          "cash": 4944,
+          "profit": 190,
+          "rating": 94,
+          "riders": 306,
+          "complete": true,
+          "failed": false,
+          "debt": 1400,
+          "types": 3
+        }
+      ],
+      "decisions": [
+        "drink@4,2",
+        "snack@5,2",
+        "toilet@6,2",
+        "balloon@20,2"
+      ]
+    },
+    {
+      "park": 2,
+      "setup": {
+        "park": 2,
+        "name": "비 오는 바닷가",
+        "cash": 6510,
+        "issue": "",
+        "test": {
+          "ok": true,
+          "ex": 3.852199622160289,
+          "intensity": 3.9872836473532
+        },
+        "open": true,
+        "decisions": [
+          "drink@4,2",
+          "snack@5,2",
+          "toilet@6,2",
+          "balloon@20,2",
+          "train@4,4"
+        ],
+        "initialDebt": 1000
+      },
+      "rows": [
+        {
+          "tick": 6000,
+          "seconds": 300,
+          "month": 2,
+          "cash": 5798,
+          "profit": -612,
+          "rating": 85,
+          "riders": 33,
+          "complete": false,
+          "failed": false,
+          "debt": 900,
+          "types": 4
+        },
+        {
+          "tick": 12000,
+          "seconds": 600,
+          "month": 3,
+          "cash": 5679,
+          "profit": -19,
+          "rating": 93,
+          "riders": 89,
+          "complete": false,
+          "failed": false,
+          "debt": 800,
+          "types": 4
+        },
+        {
+          "tick": 18000,
+          "seconds": 900,
+          "month": 4,
+          "cash": 5613,
+          "profit": 34,
+          "rating": 89,
+          "riders": 145,
+          "complete": false,
+          "failed": false,
+          "debt": 700,
+          "types": 4
+        },
+        {
+          "tick": 24000,
+          "seconds": 1200,
+          "month": 5,
+          "cash": 5504,
+          "profit": -9,
+          "rating": 88,
+          "riders": 193,
+          "complete": false,
+          "failed": false,
+          "debt": 600,
+          "types": 4
+        },
+        {
+          "tick": 30000,
+          "seconds": 1500,
+          "month": 6,
+          "cash": 5263,
+          "profit": -141,
+          "rating": 94,
+          "riders": 249,
+          "complete": false,
+          "failed": false,
+          "debt": 500,
+          "types": 4
+        },
+        {
+          "tick": 36000,
+          "seconds": 1800,
+          "month": 7,
+          "cash": 5048,
+          "profit": -115,
+          "rating": 89,
+          "riders": 305,
+          "complete": false,
+          "failed": false,
+          "debt": 400,
+          "types": 4
+        },
+        {
+          "tick": 42000,
+          "seconds": 2100,
+          "month": 8,
+          "cash": 4897,
+          "profit": -51,
+          "rating": 95,
+          "riders": 353,
+          "complete": false,
+          "failed": false,
+          "debt": 300,
+          "types": 4
+        },
+        {
+          "tick": 48000,
+          "seconds": 2400,
+          "month": 9,
+          "cash": 4797,
+          "profit": 0,
+          "rating": 95,
+          "riders": 409,
+          "complete": false,
+          "failed": false,
+          "debt": 200,
+          "types": 4
+        },
+        {
+          "tick": 54000,
+          "seconds": 2700,
+          "month": 10,
+          "cash": 4464,
+          "profit": -233,
+          "rating": 93,
+          "riders": 457,
+          "complete": false,
+          "failed": false,
+          "debt": 100,
+          "types": 4
+        },
+        {
+          "tick": 60000,
+          "seconds": 3000,
+          "month": 11,
+          "cash": 4226,
+          "profit": -138,
+          "rating": 91,
+          "riders": 513,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 4
+        },
+        {
+          "tick": 66000,
+          "seconds": 3300,
+          "month": 12,
+          "cash": 4018,
+          "profit": -208,
+          "rating": 89,
+          "riders": 569,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 4
+        },
+        {
+          "tick": 72000,
+          "seconds": 3600,
+          "month": 13,
+          "cash": 3809,
+          "profit": -209,
+          "rating": 91,
+          "riders": 617,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 4
+        },
+        {
+          "tick": 78000,
+          "seconds": 3900,
+          "month": 14,
+          "cash": 3551,
+          "profit": -258,
+          "rating": 89,
+          "riders": 673,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 4
+        },
+        {
+          "tick": 84000,
+          "seconds": 4200,
+          "month": 15,
+          "cash": 3211,
+          "profit": -340,
+          "rating": 90,
+          "riders": 729,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 4
+        },
+        {
+          "tick": 90000,
+          "seconds": 4500,
+          "month": 16,
+          "cash": 2994,
+          "profit": -217,
+          "rating": 92,
+          "riders": 777,
+          "complete": false,
+          "failed": true,
+          "debt": 0,
+          "types": 4
+        }
+      ]
+    },
+    {
+      "park": 2,
+      "policy": "one-coin general rise, coaster 8",
+      "setup": {
+        "park": 2,
+        "name": "비 오는 바닷가",
+        "cash": 6510,
+        "issue": "",
+        "test": {
+          "ok": true,
+          "ex": 3.852199622160289,
+          "intensity": 3.9872836473532
+        },
+        "open": true,
+        "decisions": [
+          "drink@4,2",
+          "snack@5,2",
+          "toilet@6,2",
+          "balloon@20,2",
+          "train@4,4"
+        ],
+        "initialDebt": 1000
+      },
+      "rows": [
+        {
+          "tick": 6000,
+          "seconds": 300,
+          "month": 2,
+          "cash": 6046,
+          "profit": -364,
+          "rating": 85,
+          "riders": 33,
+          "complete": false,
+          "failed": false,
+          "debt": 900,
+          "types": 4
+        },
+        {
+          "tick": 12000,
+          "seconds": 600,
+          "month": 3,
+          "cash": 6458,
+          "profit": 512,
+          "rating": 90,
+          "riders": 89,
+          "complete": false,
+          "failed": false,
+          "debt": 800,
+          "types": 4
+        },
+        {
+          "tick": 18000,
+          "seconds": 900,
+          "month": 4,
+          "cash": 6920,
+          "profit": 562,
+          "rating": 90,
+          "riders": 145,
+          "complete": false,
+          "failed": false,
+          "debt": 700,
+          "types": 4
+        },
+        {
+          "tick": 24000,
+          "seconds": 1200,
+          "month": 5,
+          "cash": 7218,
+          "profit": 398,
+          "rating": 88,
+          "riders": 193,
+          "complete": false,
+          "failed": false,
+          "debt": 600,
+          "types": 4
+        },
+        {
+          "tick": 30000,
+          "seconds": 1500,
+          "month": 6,
+          "cash": 7514,
+          "profit": 396,
+          "rating": 90,
+          "riders": 249,
+          "complete": false,
+          "failed": false,
+          "debt": 500,
+          "types": 4
+        },
+        {
+          "tick": 30520,
+          "seconds": 1526,
+          "month": 6,
+          "cash": 7774,
+          "profit": 396,
+          "rating": 91,
+          "riders": 257,
+          "complete": true,
+          "failed": false,
+          "debt": 500,
+          "types": 4
+        }
+      ]
+    },
+    {
+      "park": 0,
+      "setup": {
+        "park": 0,
+        "name": "다시 여는 호숫가",
+        "cash": 2460,
+        "issue": "",
+        "test": {
+          "ok": true,
+          "ex": 3.852199622160289,
+          "intensity": 3.9872836473532
+        },
+        "open": true,
+        "decisions": [
+          "drink@4,2",
+          "snack@5,2",
+          "toilet@6,2"
+        ],
+        "initialDebt": 0
+      },
+      "rows": [
+        {
+          "tick": 6000,
+          "seconds": 300,
+          "month": 2,
+          "cash": 2301,
+          "profit": -159,
+          "rating": 85,
+          "riders": 33,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 2
+        },
+        {
+          "tick": 12000,
+          "seconds": 600,
+          "month": 3,
+          "cash": 2522,
+          "profit": 221,
+          "rating": 88,
+          "riders": 89,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 2
+        },
+        {
+          "tick": 13400,
+          "seconds": 670,
+          "month": 3,
+          "cash": 2851,
+          "profit": 221,
+          "rating": 87,
+          "riders": 105,
+          "complete": true,
+          "failed": false,
+          "debt": 0,
+          "types": 2
+        }
+      ]
+    },
+    {
+      "park": 3,
+      "policy": "price +1 / coaster8, repay in 500s above2500 reserve",
+      "setup": {
+        "park": 3,
+        "name": "막차가 떠난 유원지",
+        "cash": 7210,
+        "issue": "",
+        "test": {
+          "ok": true,
+          "ex": 3.852199622160289,
+          "intensity": 3.9872836473532
+        },
+        "open": true,
+        "decisions": [
+          "drink@4,2",
+          "snack@5,2",
+          "toilet@6,2",
+          "balloon@20,2",
+          "train@4,4",
+          "bumper@8,4"
+        ],
+        "initialDebt": 12000
+      },
+      "rows": [
+        {
+          "tick": 6000,
+          "seconds": 300,
+          "month": 2,
+          "cash": 1298,
+          "profit": -632,
+          "rating": 83,
+          "riders": 32,
+          "complete": false,
+          "failed": false,
+          "debt": 6720,
+          "types": 5
+        },
+        {
+          "tick": 12000,
+          "seconds": 600,
+          "month": 3,
+          "cash": 1715,
+          "profit": 686,
+          "rating": 92,
+          "riders": 88,
+          "complete": false,
+          "failed": false,
+          "debt": 6451,
+          "types": 5
+        },
+        {
+          "tick": 18000,
+          "seconds": 900,
+          "month": 4,
+          "cash": 2005,
+          "profit": 548,
+          "rating": 91,
+          "riders": 136,
+          "complete": false,
+          "failed": false,
+          "debt": 6193,
+          "types": 5
+        },
+        {
+          "tick": 24000,
+          "seconds": 1200,
+          "month": 5,
+          "cash": 2166,
+          "profit": 409,
+          "rating": 92,
+          "riders": 192,
+          "complete": false,
+          "failed": false,
+          "debt": 5945,
+          "types": 5
+        },
+        {
+          "tick": 30000,
+          "seconds": 1500,
+          "month": 6,
+          "cash": 2147,
+          "profit": 219,
+          "rating": 89,
+          "riders": 248,
+          "complete": false,
+          "failed": false,
+          "debt": 5707,
+          "types": 5
+        },
+        {
+          "tick": 36000,
+          "seconds": 1800,
+          "month": 7,
+          "cash": 2276,
+          "profit": 357,
+          "rating": 90,
+          "riders": 296,
+          "complete": false,
+          "failed": false,
+          "debt": 5479,
+          "types": 5
+        },
+        {
+          "tick": 42000,
+          "seconds": 2100,
+          "month": 8,
+          "cash": 2555,
+          "profit": 498,
+          "rating": 90,
+          "riders": 352,
+          "complete": false,
+          "failed": false,
+          "debt": 5260,
+          "types": 5
+        },
+        {
+          "tick": 48000,
+          "seconds": 2400,
+          "month": 9,
+          "cash": 2046,
+          "profit": 181,
+          "rating": 91,
+          "riders": 400,
+          "complete": false,
+          "failed": false,
+          "debt": 4570,
+          "types": 5
+        },
+        {
+          "tick": 54000,
+          "seconds": 2700,
+          "month": 10,
+          "cash": 2035,
+          "profit": 172,
+          "rating": 87,
+          "riders": 456,
+          "complete": false,
+          "failed": false,
+          "debt": 4387,
+          "types": 5
+        },
+        {
+          "tick": 60000,
+          "seconds": 3000,
+          "month": 11,
+          "cash": 2170,
+          "profit": 310,
+          "rating": 91,
+          "riders": 504,
+          "complete": false,
+          "failed": false,
+          "debt": 4212,
+          "types": 5
+        },
+        {
+          "tick": 66000,
+          "seconds": 3300,
+          "month": 12,
+          "cash": 2399,
+          "profit": 397,
+          "rating": 93,
+          "riders": 558,
+          "complete": false,
+          "failed": false,
+          "debt": 4044,
+          "types": 5
+        },
+        {
+          "tick": 72000,
+          "seconds": 3600,
+          "month": 13,
+          "cash": 2340,
+          "profit": 103,
+          "rating": 88,
+          "riders": 603,
+          "complete": false,
+          "failed": false,
+          "debt": 3882,
+          "types": 5
+        },
+        {
+          "tick": 78000,
+          "seconds": 3900,
+          "month": 14,
+          "cash": 2109,
+          "profit": -76,
+          "rating": 94,
+          "riders": 646,
+          "complete": false,
+          "failed": false,
+          "debt": 3727,
+          "types": 5
+        },
+        {
+          "tick": 84000,
+          "seconds": 4200,
+          "month": 15,
+          "cash": 2192,
+          "profit": 232,
+          "rating": 92,
+          "riders": 685,
+          "complete": false,
+          "failed": false,
+          "debt": 3578,
+          "types": 5
+        },
+        {
+          "tick": 90000,
+          "seconds": 4500,
+          "month": 16,
+          "cash": 2269,
+          "profit": 220,
+          "rating": 94,
+          "riders": 732,
+          "complete": false,
+          "failed": false,
+          "debt": 3435,
+          "types": 5
+        },
+        {
+          "tick": 96000,
+          "seconds": 4800,
+          "month": 17,
+          "cash": 2222,
+          "profit": 90,
+          "rating": 91,
+          "riders": 788,
+          "complete": false,
+          "failed": false,
+          "debt": 3298,
+          "types": 5
+        },
+        {
+          "tick": 102000,
+          "seconds": 5100,
+          "month": 18,
+          "cash": 1996,
+          "profit": -94,
+          "rating": 88,
+          "riders": 835,
+          "complete": false,
+          "failed": false,
+          "debt": 3166,
+          "types": 5
+        },
+        {
+          "tick": 108000,
+          "seconds": 5400,
+          "month": 19,
+          "cash": 2102,
+          "profit": 233,
+          "rating": 93,
+          "riders": 891,
+          "complete": false,
+          "failed": true,
+          "debt": 3039,
+          "types": 5
+        }
+      ]
+    },
+    {
+      "park": 4,
+      "policy": "price+1, coaster8",
+      "setup": {
+        "park": 4,
+        "name": "숲속 가족 축제",
+        "cash": 9410,
+        "issue": "",
+        "test": {
+          "ok": true,
+          "ex": 3.852199622160289,
+          "intensity": 3.9872836473532
+        },
+        "open": true,
+        "decisions": [
+          "drink@4,2",
+          "snack@5,2",
+          "toilet@6,2",
+          "balloon@20,2",
+          "train@4,4",
+          "bumper@8,4"
+        ],
+        "initialDebt": 1500
+      },
+      "rows": [
+        {
+          "tick": 6000,
+          "seconds": 300,
+          "month": 2,
+          "cash": 8847,
+          "profit": -463,
+          "rating": 84,
+          "riders": 33,
+          "complete": false,
+          "failed": false,
+          "debt": 1400,
+          "types": 5
+        },
+        {
+          "tick": 12000,
+          "seconds": 600,
+          "month": 3,
+          "cash": 9225,
+          "profit": 478,
+          "rating": 90,
+          "riders": 81,
+          "complete": false,
+          "failed": false,
+          "debt": 1300,
+          "types": 5
+        },
+        {
+          "tick": 18000,
+          "seconds": 900,
+          "month": 4,
+          "cash": 9668,
+          "profit": 543,
+          "rating": 88,
+          "riders": 137,
+          "complete": false,
+          "failed": false,
+          "debt": 1200,
+          "types": 5
+        },
+        {
+          "tick": 24000,
+          "seconds": 1200,
+          "month": 5,
+          "cash": 9664,
+          "profit": 96,
+          "rating": 88,
+          "riders": 193,
+          "complete": false,
+          "failed": false,
+          "debt": 1100,
+          "types": 5
+        },
+        {
+          "tick": 30000,
+          "seconds": 1500,
+          "month": 6,
+          "cash": 9823,
+          "profit": 259,
+          "rating": 94,
+          "riders": 241,
+          "complete": false,
+          "failed": false,
+          "debt": 1000,
+          "types": 5
+        },
+        {
+          "tick": 36000,
+          "seconds": 1800,
+          "month": 7,
+          "cash": 10163,
+          "profit": 440,
+          "rating": 93,
+          "riders": 297,
+          "complete": false,
+          "failed": false,
+          "debt": 900,
+          "types": 5
+        },
+        {
+          "tick": 42000,
+          "seconds": 2100,
+          "month": 8,
+          "cash": 10489,
+          "profit": 426,
+          "rating": 88,
+          "riders": 353,
+          "complete": false,
+          "failed": false,
+          "debt": 800,
+          "types": 5
+        },
+        {
+          "tick": 48000,
+          "seconds": 2400,
+          "month": 9,
+          "cash": 10184,
+          "profit": -205,
+          "rating": 88,
+          "riders": 401,
+          "complete": false,
+          "failed": false,
+          "debt": 700,
+          "types": 5
+        },
+        {
+          "tick": 53540,
+          "seconds": 2677,
+          "month": 9,
+          "cash": 12399,
+          "profit": -205,
+          "rating": 90,
+          "riders": 457,
+          "complete": true,
+          "failed": false,
+          "debt": 700,
+          "types": 5
+        }
+      ]
+    },
+    {
+      "park": 5,
+      "policy": "price+1, coaster8",
+      "setup": {
+        "park": 5,
+        "name": "겨울 호수의 불빛",
+        "cash": 9810,
+        "issue": "",
+        "test": {
+          "ok": true,
+          "ex": 3.852199622160289,
+          "intensity": 3.9872836473532
+        },
+        "open": true,
+        "decisions": [
+          "drink@4,2",
+          "snack@5,2",
+          "toilet@6,2",
+          "balloon@20,2",
+          "train@4,4",
+          "bumper@8,4",
+          "swing@13,4"
+        ],
+        "initialDebt": 3000
+      },
+      "rows": [
+        {
+          "tick": 6000,
+          "seconds": 300,
+          "month": 2,
+          "cash": 8641,
+          "profit": -1049,
+          "rating": 93,
+          "riders": 21,
+          "complete": false,
+          "failed": false,
+          "debt": 2880,
+          "types": 6
+        },
+        {
+          "tick": 12000,
+          "seconds": 600,
+          "month": 3,
+          "cash": 8577,
+          "profit": 51,
+          "rating": 94,
+          "riders": 67,
+          "complete": false,
+          "failed": false,
+          "debt": 2765,
+          "types": 6
+        },
+        {
+          "tick": 18000,
+          "seconds": 900,
+          "month": 4,
+          "cash": 8196,
+          "profit": -270,
+          "rating": 94,
+          "riders": 114,
+          "complete": false,
+          "failed": false,
+          "debt": 2654,
+          "types": 6
+        },
+        {
+          "tick": 24000,
+          "seconds": 1200,
+          "month": 5,
+          "cash": 8031,
+          "profit": -59,
+          "rating": 96,
+          "riders": 169,
+          "complete": false,
+          "failed": false,
+          "debt": 2548,
+          "types": 6
+        },
+        {
+          "tick": 30000,
+          "seconds": 1500,
+          "month": 6,
+          "cash": 7708,
+          "profit": -221,
+          "rating": 93,
+          "riders": 211,
+          "complete": false,
+          "failed": false,
+          "debt": 2446,
+          "types": 6
+        },
+        {
+          "tick": 36000,
+          "seconds": 1800,
+          "month": 7,
+          "cash": 7497,
+          "profit": -111,
+          "rating": 94,
+          "riders": 256,
+          "complete": false,
+          "failed": false,
+          "debt": 2346,
+          "types": 6
+        },
+        {
+          "tick": 42000,
+          "seconds": 2100,
+          "month": 8,
+          "cash": 7006,
+          "profit": -391,
+          "rating": 94,
+          "riders": 304,
+          "complete": false,
+          "failed": false,
+          "debt": 2246,
+          "types": 6
+        },
+        {
+          "tick": 48000,
+          "seconds": 2400,
+          "month": 9,
+          "cash": 6514,
+          "profit": -392,
+          "rating": 96,
+          "riders": 357,
+          "complete": false,
+          "failed": false,
+          "debt": 2146,
+          "types": 6
+        },
+        {
+          "tick": 54000,
+          "seconds": 2700,
+          "month": 10,
+          "cash": 6100,
+          "profit": -314,
+          "rating": 89,
+          "riders": 398,
+          "complete": false,
+          "failed": false,
+          "debt": 2046,
+          "types": 6
+        },
+        {
+          "tick": 60000,
+          "seconds": 3000,
+          "month": 11,
+          "cash": 5681,
+          "profit": -319,
+          "rating": 93,
+          "riders": 443,
+          "complete": false,
+          "failed": false,
+          "debt": 1946,
+          "types": 6
+        },
+        {
+          "tick": 66000,
+          "seconds": 3300,
+          "month": 12,
+          "cash": 5004,
+          "profit": -577,
+          "rating": 93,
+          "riders": 490,
+          "complete": false,
+          "failed": false,
+          "debt": 1846,
+          "types": 6
+        },
+        {
+          "tick": 72000,
+          "seconds": 3600,
+          "month": 13,
+          "cash": 4406,
+          "profit": -498,
+          "rating": 95,
+          "riders": 540,
+          "complete": false,
+          "failed": false,
+          "debt": 1746,
+          "types": 6
+        },
+        {
+          "tick": 78000,
+          "seconds": 3900,
+          "month": 14,
+          "cash": 3821,
+          "profit": -485,
+          "rating": 94,
+          "riders": 564,
+          "complete": false,
+          "failed": false,
+          "debt": 1646,
+          "types": 6
+        },
+        {
+          "tick": 84000,
+          "seconds": 4200,
+          "month": 15,
+          "cash": 3446,
+          "profit": -275,
+          "rating": 95,
+          "riders": 593,
+          "complete": false,
+          "failed": false,
+          "debt": 1546,
+          "types": 6
+        },
+        {
+          "tick": 90000,
+          "seconds": 4500,
+          "month": 16,
+          "cash": 2809,
+          "profit": -537,
+          "rating": 95,
+          "riders": 616,
+          "complete": false,
+          "failed": false,
+          "debt": 1446,
+          "types": 6
+        },
+        {
+          "tick": 96000,
+          "seconds": 4800,
+          "month": 17,
+          "cash": 1996,
+          "profit": -713,
+          "rating": 97,
+          "riders": 627,
+          "complete": false,
+          "failed": false,
+          "debt": 1346,
+          "types": 6
+        },
+        {
+          "tick": 102000,
+          "seconds": 5100,
+          "month": 18,
+          "cash": 1211,
+          "profit": -685,
+          "rating": 94,
+          "riders": 636,
+          "complete": false,
+          "failed": false,
+          "debt": 1246,
+          "types": 6
+        },
+        {
+          "tick": 108000,
+          "seconds": 5400,
+          "month": 19,
+          "cash": 664,
+          "profit": -447,
+          "rating": 95,
+          "riders": 663,
+          "complete": false,
+          "failed": false,
+          "debt": 1146,
+          "types": 6
+        },
+        {
+          "tick": 114000,
+          "seconds": 5700,
+          "month": 20,
+          "cash": -252,
+          "profit": -816,
+          "rating": 96,
+          "riders": 671,
+          "complete": false,
+          "failed": false,
+          "debt": 1046,
+          "types": 6
+        },
+        {
+          "tick": 120000,
+          "seconds": 6000,
+          "month": 21,
+          "cash": -1055,
+          "profit": -703,
+          "rating": 95,
+          "riders": 680,
+          "complete": false,
+          "failed": true,
+          "debt": 946,
+          "types": 6
+        }
+      ],
+      "counts": [
+        [
+          "carousel",
+          552,
+          0
+        ],
+        [
+          "coaster",
+          680,
+          0
+        ],
+        [
+          "drink",
+          0,
+          1916
+        ],
+        [
+          "snack",
+          0,
+          1079
+        ],
+        [
+          "toilet",
+          0,
+          0
+        ],
+        [
+          "balloon",
+          604,
+          0
+        ],
+        [
+          "train",
+          307,
+          0
+        ],
+        [
+          "bumper",
+          976,
+          0
+        ],
+        [
+          "swing",
+          1465,
+          0
+        ]
+      ]
+    },
+    {
+      "park": 6,
+      "policy": "price+1, coaster8, three themes",
+      "setup": {
+        "park": 6,
+        "name": "오래된 정원 박람회",
+        "cash": 6310,
+        "issue": "",
+        "test": {
+          "ok": true,
+          "ex": 3.852199622160289,
+          "intensity": 3.9872836473532
+        },
+        "open": true,
+        "decisions": [
+          "drink@4,2",
+          "snack@5,2",
+          "toilet@6,2",
+          "balloon@20,2",
+          "train@4,4",
+          "bumper@8,4",
+          "swing@13,4",
+          "dark@16,4"
+        ],
+        "initialDebt": 2000
+      },
+      "rows": [
+        {
+          "tick": 6000,
+          "seconds": 300,
+          "month": 2,
+          "cash": 5556,
+          "profit": -654,
+          "rating": 85,
+          "riders": 27,
+          "complete": false,
+          "failed": false,
+          "debt": 1900,
+          "types": 7
+        },
+        {
+          "tick": 12000,
+          "seconds": 600,
+          "month": 3,
+          "cash": 6005,
+          "profit": 549,
+          "rating": 93,
+          "riders": 83,
+          "complete": false,
+          "failed": false,
+          "debt": 1800,
+          "types": 7
+        },
+        {
+          "tick": 18000,
+          "seconds": 900,
+          "month": 4,
+          "cash": 6798,
+          "profit": 893,
+          "rating": 90,
+          "riders": 131,
+          "complete": false,
+          "failed": false,
+          "debt": 1700,
+          "types": 7
+        },
+        {
+          "tick": 24000,
+          "seconds": 1200,
+          "month": 5,
+          "cash": 7370,
+          "profit": 672,
+          "rating": 94,
+          "riders": 187,
+          "complete": false,
+          "failed": false,
+          "debt": 1600,
+          "types": 7
+        },
+        {
+          "tick": 30000,
+          "seconds": 1500,
+          "month": 6,
+          "cash": 7806,
+          "profit": 536,
+          "rating": 94,
+          "riders": 235,
+          "complete": false,
+          "failed": false,
+          "debt": 1500,
+          "types": 7
+        },
+        {
+          "tick": 36000,
+          "seconds": 1800,
+          "month": 7,
+          "cash": 8073,
+          "profit": 367,
+          "rating": 94,
+          "riders": 291,
+          "complete": false,
+          "failed": false,
+          "debt": 1400,
+          "types": 7
+        },
+        {
+          "tick": 42000,
+          "seconds": 2100,
+          "month": 8,
+          "cash": 8752,
+          "profit": 779,
+          "rating": 91,
+          "riders": 347,
+          "complete": false,
+          "failed": false,
+          "debt": 1300,
+          "types": 7
+        },
+        {
+          "tick": 48000,
+          "seconds": 2400,
+          "month": 9,
+          "cash": 9017,
+          "profit": 365,
+          "rating": 94,
+          "riders": 395,
+          "complete": false,
+          "failed": false,
+          "debt": 1200,
+          "types": 7
+        },
+        {
+          "tick": 54000,
+          "seconds": 2700,
+          "month": 10,
+          "cash": 9462,
+          "profit": 545,
+          "rating": 94,
+          "riders": 451,
+          "complete": false,
+          "failed": false,
+          "debt": 1100,
+          "types": 7
+        },
+        {
+          "tick": 60000,
+          "seconds": 3000,
+          "month": 11,
+          "cash": 9529,
+          "profit": 167,
+          "rating": 93,
+          "riders": 506,
+          "complete": false,
+          "failed": false,
+          "debt": 1000,
+          "types": 7
+        },
+        {
+          "tick": 66000,
+          "seconds": 3300,
+          "month": 12,
+          "cash": 9923,
+          "profit": 494,
+          "rating": 91,
+          "riders": 554,
+          "complete": false,
+          "failed": false,
+          "debt": 900,
+          "types": 7
+        },
+        {
+          "tick": 72000,
+          "seconds": 3600,
+          "month": 13,
+          "cash": 10034,
+          "profit": 211,
+          "rating": 91,
+          "riders": 610,
+          "complete": false,
+          "failed": false,
+          "debt": 800,
+          "types": 7
+        },
+        {
+          "tick": 77280,
+          "seconds": 3864,
+          "month": 13,
+          "cash": 12648,
+          "profit": 211,
+          "rating": 95,
+          "riders": 657,
+          "complete": true,
+          "failed": false,
+          "debt": 800,
+          "types": 7
+        }
+      ],
+      "counts": [
+        [
+          "carousel",
+          376,
+          0
+        ],
+        [
+          "coaster",
+          657,
+          0
+        ],
+        [
+          "drink",
+          0,
+          2056
+        ],
+        [
+          "snack",
+          0,
+          1181
+        ],
+        [
+          "toilet",
+          0,
+          0
+        ],
+        [
+          "balloon",
+          461,
+          0
+        ],
+        [
+          "train",
+          243,
+          0
+        ],
+        [
+          "bumper",
+          923,
+          0
+        ],
+        [
+          "swing",
+          1224,
+          0
+        ],
+        [
+          "dark",
+          599,
+          0
+        ]
+      ]
+    },
+    {
+      "park": 7,
+      "policy": "price+1, coaster8, debt repayment above3000 reserve",
+      "setup": {
+        "park": 7,
+        "name": "여덟 호수의 약속",
+        "cash": 9010,
+        "issue": "",
+        "test": {
+          "ok": true,
+          "ex": 3.852199622160289,
+          "intensity": 3.9872836473532
+        },
+        "open": true,
+        "decisions": [
+          "drink@4,2",
+          "snack@5,2",
+          "toilet@6,2",
+          "balloon@20,2",
+          "train@4,4",
+          "bumper@8,4",
+          "swing@13,4",
+          "dark@16,4",
+          "junior@19,4"
+        ],
+        "initialDebt": 4500
+      },
+      "rows": [
+        {
+          "tick": 6000,
+          "seconds": 300,
+          "month": 2,
+          "cash": 3122,
+          "profit": -1388,
+          "rating": 84,
+          "riders": 26,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 12000,
+          "seconds": 600,
+          "month": 3,
+          "cash": 3523,
+          "profit": 401,
+          "rating": 93,
+          "riders": 71,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 18000,
+          "seconds": 900,
+          "month": 4,
+          "cash": 3937,
+          "profit": 414,
+          "rating": 89,
+          "riders": 127,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 24000,
+          "seconds": 1200,
+          "month": 5,
+          "cash": 4290,
+          "profit": 353,
+          "rating": 94,
+          "riders": 183,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 30000,
+          "seconds": 1500,
+          "month": 6,
+          "cash": 4094,
+          "profit": -196,
+          "rating": 92,
+          "riders": 227,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 36000,
+          "seconds": 1800,
+          "month": 7,
+          "cash": 4338,
+          "profit": 244,
+          "rating": 95,
+          "riders": 283,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 42000,
+          "seconds": 2100,
+          "month": 8,
+          "cash": 4744,
+          "profit": 406,
+          "rating": 98,
+          "riders": 330,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 48000,
+          "seconds": 2400,
+          "month": 9,
+          "cash": 4626,
+          "profit": -118,
+          "rating": 97,
+          "riders": 376,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 54000,
+          "seconds": 2700,
+          "month": 10,
+          "cash": 4291,
+          "profit": -335,
+          "rating": 93,
+          "riders": 432,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 60000,
+          "seconds": 3000,
+          "month": 11,
+          "cash": 4266,
+          "profit": -25,
+          "rating": 92,
+          "riders": 487,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 66000,
+          "seconds": 3300,
+          "month": 12,
+          "cash": 4319,
+          "profit": 53,
+          "rating": 92,
+          "riders": 530,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 72000,
+          "seconds": 3600,
+          "month": 13,
+          "cash": 4112,
+          "profit": -207,
+          "rating": 95,
+          "riders": 575,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 78000,
+          "seconds": 3900,
+          "month": 14,
+          "cash": 3524,
+          "profit": -588,
+          "rating": 95,
+          "riders": 629,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 84000,
+          "seconds": 4200,
+          "month": 15,
+          "cash": 3407,
+          "profit": -117,
+          "rating": 94,
+          "riders": 674,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 90000,
+          "seconds": 4500,
+          "month": 16,
+          "cash": 3411,
+          "profit": 4,
+          "rating": 92,
+          "riders": 720,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 96000,
+          "seconds": 4800,
+          "month": 17,
+          "cash": 3111,
+          "profit": -300,
+          "rating": 93,
+          "riders": 775,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 102000,
+          "seconds": 5100,
+          "month": 18,
+          "cash": 2354,
+          "profit": -757,
+          "rating": 95,
+          "riders": 820,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 108000,
+          "seconds": 5400,
+          "month": 19,
+          "cash": 2070,
+          "profit": -284,
+          "rating": 94,
+          "riders": 875,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 114000,
+          "seconds": 5700,
+          "month": 20,
+          "cash": 1745,
+          "profit": -325,
+          "rating": 95,
+          "riders": 923,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 120000,
+          "seconds": 6000,
+          "month": 21,
+          "cash": 1337,
+          "profit": -408,
+          "rating": 96,
+          "riders": 947,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 126000,
+          "seconds": 6300,
+          "month": 22,
+          "cash": 473,
+          "profit": -864,
+          "rating": 93,
+          "riders": 962,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 132000,
+          "seconds": 6600,
+          "month": 23,
+          "cash": 164,
+          "profit": -309,
+          "rating": 95,
+          "riders": 975,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 138000,
+          "seconds": 6900,
+          "month": 24,
+          "cash": -83,
+          "profit": -247,
+          "rating": 96,
+          "riders": 989,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 144000,
+          "seconds": 7200,
+          "month": 25,
+          "cash": -788,
+          "profit": -705,
+          "rating": 93,
+          "riders": 1001,
+          "complete": false,
+          "failed": true,
+          "debt": 0,
+          "types": 8
+        }
+      ],
+      "counts": [
+        [
+          "carousel",
+          519,
+          0
+        ],
+        [
+          "coaster",
+          1001,
+          0
+        ],
+        [
+          "drink",
+          0,
+          3492
+        ],
+        [
+          "snack",
+          0,
+          1963
+        ],
+        [
+          "toilet",
+          0,
+          0
+        ],
+        [
+          "balloon",
+          671,
+          0
+        ],
+        [
+          "train",
+          397,
+          0
+        ],
+        [
+          "bumper",
+          1127,
+          0
+        ],
+        [
+          "swing",
+          2155,
+          0
+        ],
+        [
+          "dark",
+          981,
+          0
+        ],
+        [
+          "junior",
+          1057,
+          0
+        ]
+      ]
+    },
+    {
+      "park": 3,
+      "policy": "price+2, coaster10, repay above2500 reserve",
+      "setup": {
+        "park": 3,
+        "name": "막차가 떠난 유원지",
+        "cash": 7210,
+        "issue": "",
+        "test": {
+          "ok": true,
+          "ex": 3.852199622160289,
+          "intensity": 3.9872836473532
+        },
+        "open": true,
+        "decisions": [
+          "drink@4,2",
+          "snack@5,2",
+          "toilet@6,2",
+          "balloon@20,2",
+          "train@4,4",
+          "bumper@8,4"
+        ],
+        "initialDebt": 12000
+      },
+      "rows": [
+        {
+          "tick": 6000,
+          "seconds": 300,
+          "month": 2,
+          "cash": 1556,
+          "profit": -374,
+          "rating": 84,
+          "riders": 33,
+          "complete": false,
+          "failed": false,
+          "debt": 6720,
+          "types": 5
+        },
+        {
+          "tick": 12000,
+          "seconds": 600,
+          "month": 3,
+          "cash": 2447,
+          "profit": 1160,
+          "rating": 90,
+          "riders": 89,
+          "complete": false,
+          "failed": false,
+          "debt": 6451,
+          "types": 5
+        },
+        {
+          "tick": 18000,
+          "seconds": 900,
+          "month": 4,
+          "cash": 3350,
+          "profit": 1161,
+          "rating": 91,
+          "riders": 137,
+          "complete": false,
+          "failed": false,
+          "debt": 6193,
+          "types": 5
+        },
+        {
+          "tick": 24000,
+          "seconds": 1200,
+          "month": 5,
+          "cash": 3136,
+          "profit": 994,
+          "rating": 87,
+          "riders": 193,
+          "complete": false,
+          "failed": false,
+          "debt": 4985,
+          "types": 5
+        },
+        {
+          "tick": 30000,
+          "seconds": 1500,
+          "month": 6,
+          "cash": 2674,
+          "profit": 697,
+          "rating": 89,
+          "riders": 249,
+          "complete": false,
+          "failed": false,
+          "debt": 3826,
+          "types": 5
+        },
+        {
+          "tick": 36000,
+          "seconds": 1800,
+          "month": 7,
+          "cash": 3021,
+          "profit": 980,
+          "rating": 88,
+          "riders": 297,
+          "complete": false,
+          "failed": false,
+          "debt": 3193,
+          "types": 5
+        },
+        {
+          "tick": 42000,
+          "seconds": 2100,
+          "month": 8,
+          "cash": 2889,
+          "profit": 968,
+          "rating": 87,
+          "riders": 353,
+          "complete": false,
+          "failed": false,
+          "debt": 2093,
+          "types": 5
+        },
+        {
+          "tick": 48000,
+          "seconds": 2400,
+          "month": 9,
+          "cash": 3051,
+          "profit": 762,
+          "rating": 86,
+          "riders": 409,
+          "complete": false,
+          "failed": false,
+          "debt": 1493,
+          "types": 5
+        },
+        {
+          "tick": 54000,
+          "seconds": 2700,
+          "month": 10,
+          "cash": 2416,
+          "profit": 465,
+          "rating": 85,
+          "riders": 454,
+          "complete": false,
+          "failed": false,
+          "debt": 393,
+          "types": 5
+        },
+        {
+          "tick": 60000,
+          "seconds": 3000,
+          "month": 11,
+          "cash": 3183,
+          "profit": 867,
+          "rating": 91,
+          "riders": 499,
+          "complete": false,
+          "failed": false,
+          "debt": 293,
+          "types": 5
+        },
+        {
+          "tick": 66000,
+          "seconds": 3300,
+          "month": 12,
+          "cash": 3903,
+          "profit": 820,
+          "rating": 85,
+          "riders": 538,
+          "complete": false,
+          "failed": false,
+          "debt": 193,
+          "types": 5
+        },
+        {
+          "tick": 72000,
+          "seconds": 3600,
+          "month": 13,
+          "cash": 4443,
+          "profit": 640,
+          "rating": 91,
+          "riders": 578,
+          "complete": false,
+          "failed": false,
+          "debt": 93,
+          "types": 5
+        },
+        {
+          "tick": 78000,
+          "seconds": 3900,
+          "month": 14,
+          "cash": 4664,
+          "profit": 314,
+          "rating": 87,
+          "riders": 621,
+          "complete": true,
+          "failed": false,
+          "debt": 0,
+          "types": 5
+        }
+      ],
+      "counts": [
+        [
+          "carousel",
+          669,
+          0
+        ],
+        [
+          "coaster",
+          621,
+          0
+        ],
+        [
+          "drink",
+          0,
+          1437
+        ],
+        [
+          "snack",
+          0,
+          855
+        ],
+        [
+          "toilet",
+          0,
+          684
+        ],
+        [
+          "balloon",
+          657,
+          0
+        ],
+        [
+          "train",
+          297,
+          0
+        ],
+        [
+          "bumper",
+          1089,
+          0
+        ]
+      ]
+    },
+    {
+      "park": 5,
+      "policy": "price+2, coaster10",
+      "setup": {
+        "park": 5,
+        "name": "겨울 호수의 불빛",
+        "cash": 9810,
+        "issue": "",
+        "test": {
+          "ok": true,
+          "ex": 3.852199622160289,
+          "intensity": 3.9872836473532
+        },
+        "open": true,
+        "decisions": [
+          "drink@4,2",
+          "snack@5,2",
+          "toilet@6,2",
+          "balloon@20,2",
+          "train@4,4",
+          "bumper@8,4",
+          "swing@13,4"
+        ],
+        "initialDebt": 3000
+      },
+      "rows": [
+        {
+          "tick": 6000,
+          "seconds": 300,
+          "month": 2,
+          "cash": 8854,
+          "profit": -836,
+          "rating": 93,
+          "riders": 16,
+          "complete": false,
+          "failed": false,
+          "debt": 2880,
+          "types": 6
+        },
+        {
+          "tick": 12000,
+          "seconds": 600,
+          "month": 3,
+          "cash": 9223,
+          "profit": 484,
+          "rating": 92,
+          "riders": 55,
+          "complete": false,
+          "failed": false,
+          "debt": 2765,
+          "types": 6
+        },
+        {
+          "tick": 18000,
+          "seconds": 900,
+          "month": 4,
+          "cash": 9360,
+          "profit": 248,
+          "rating": 91,
+          "riders": 99,
+          "complete": false,
+          "failed": false,
+          "debt": 2654,
+          "types": 6
+        },
+        {
+          "tick": 24000,
+          "seconds": 1200,
+          "month": 5,
+          "cash": 9510,
+          "profit": 256,
+          "rating": 90,
+          "riders": 143,
+          "complete": false,
+          "failed": false,
+          "debt": 2548,
+          "types": 6
+        },
+        {
+          "tick": 30000,
+          "seconds": 1500,
+          "month": 6,
+          "cash": 9605,
+          "profit": 197,
+          "rating": 90,
+          "riders": 180,
+          "complete": false,
+          "failed": false,
+          "debt": 2446,
+          "types": 6
+        },
+        {
+          "tick": 36000,
+          "seconds": 1800,
+          "month": 7,
+          "cash": 9824,
+          "profit": 319,
+          "rating": 93,
+          "riders": 221,
+          "complete": false,
+          "failed": false,
+          "debt": 2346,
+          "types": 6
+        },
+        {
+          "tick": 42000,
+          "seconds": 2100,
+          "month": 8,
+          "cash": 9690,
+          "profit": -34,
+          "rating": 91,
+          "riders": 262,
+          "complete": false,
+          "failed": false,
+          "debt": 2246,
+          "types": 6
+        },
+        {
+          "tick": 48000,
+          "seconds": 2400,
+          "month": 9,
+          "cash": 9721,
+          "profit": 131,
+          "rating": 94,
+          "riders": 300,
+          "complete": false,
+          "failed": false,
+          "debt": 2146,
+          "types": 6
+        },
+        {
+          "tick": 54000,
+          "seconds": 2700,
+          "month": 10,
+          "cash": 9488,
+          "profit": -133,
+          "rating": 92,
+          "riders": 327,
+          "complete": false,
+          "failed": false,
+          "debt": 2046,
+          "types": 6
+        },
+        {
+          "tick": 60000,
+          "seconds": 3000,
+          "month": 11,
+          "cash": 9430,
+          "profit": 42,
+          "rating": 90,
+          "riders": 376,
+          "complete": false,
+          "failed": false,
+          "debt": 1946,
+          "types": 6
+        },
+        {
+          "tick": 66000,
+          "seconds": 3300,
+          "month": 12,
+          "cash": 9173,
+          "profit": -157,
+          "rating": 91,
+          "riders": 422,
+          "complete": false,
+          "failed": false,
+          "debt": 1846,
+          "types": 6
+        },
+        {
+          "tick": 72000,
+          "seconds": 3600,
+          "month": 13,
+          "cash": 8931,
+          "profit": -142,
+          "rating": 89,
+          "riders": 466,
+          "complete": false,
+          "failed": false,
+          "debt": 1746,
+          "types": 6
+        },
+        {
+          "tick": 78000,
+          "seconds": 3900,
+          "month": 14,
+          "cash": 8644,
+          "profit": -187,
+          "rating": 92,
+          "riders": 502,
+          "complete": false,
+          "failed": false,
+          "debt": 1646,
+          "types": 6
+        },
+        {
+          "tick": 84000,
+          "seconds": 4200,
+          "month": 15,
+          "cash": 8416,
+          "profit": -128,
+          "rating": 90,
+          "riders": 537,
+          "complete": false,
+          "failed": false,
+          "debt": 1546,
+          "types": 6
+        },
+        {
+          "tick": 85740,
+          "seconds": 4287,
+          "month": 15,
+          "cash": 9093,
+          "profit": -128,
+          "rating": 91,
+          "riders": 552,
+          "complete": true,
+          "failed": false,
+          "debt": 1546,
+          "types": 6
+        }
+      ],
+      "counts": [
+        [
+          "carousel",
+          396,
+          0
+        ],
+        [
+          "coaster",
+          552,
+          0
+        ],
+        [
+          "drink",
+          0,
+          1287
+        ],
+        [
+          "snack",
+          0,
+          777
+        ],
+        [
+          "toilet",
+          0,
+          632
+        ],
+        [
+          "balloon",
+          439,
+          0
+        ],
+        [
+          "train",
+          185,
+          0
+        ],
+        [
+          "bumper",
+          649,
+          0
+        ],
+        [
+          "swing",
+          951,
+          0
+        ]
+      ]
+    },
+    {
+      "park": 7,
+      "policy": "price+2, coaster10, repay above3000 reserve",
+      "setup": {
+        "park": 7,
+        "name": "여덟 호수의 약속",
+        "cash": 9010,
+        "issue": "",
+        "test": {
+          "ok": true,
+          "ex": 3.852199622160289,
+          "intensity": 3.9872836473532
+        },
+        "open": true,
+        "decisions": [
+          "drink@4,2",
+          "snack@5,2",
+          "toilet@6,2",
+          "balloon@20,2",
+          "train@4,4",
+          "bumper@8,4",
+          "swing@13,4",
+          "dark@16,4",
+          "junior@19,4"
+        ],
+        "initialDebt": 4500
+      },
+      "rows": [
+        {
+          "tick": 6000,
+          "seconds": 300,
+          "month": 2,
+          "cash": 3477,
+          "profit": -1033,
+          "rating": 84,
+          "riders": 26,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 12000,
+          "seconds": 600,
+          "month": 3,
+          "cash": 4297,
+          "profit": 820,
+          "rating": 87,
+          "riders": 68,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 18000,
+          "seconds": 900,
+          "month": 4,
+          "cash": 5374,
+          "profit": 1077,
+          "rating": 92,
+          "riders": 123,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 24000,
+          "seconds": 1200,
+          "month": 5,
+          "cash": 6150,
+          "profit": 776,
+          "rating": 88,
+          "riders": 164,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 30000,
+          "seconds": 1500,
+          "month": 6,
+          "cash": 6467,
+          "profit": 317,
+          "rating": 89,
+          "riders": 207,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 36000,
+          "seconds": 1800,
+          "month": 7,
+          "cash": 7426,
+          "profit": 959,
+          "rating": 93,
+          "riders": 253,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 42000,
+          "seconds": 2100,
+          "month": 8,
+          "cash": 8401,
+          "profit": 975,
+          "rating": 92,
+          "riders": 307,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 48000,
+          "seconds": 2400,
+          "month": 9,
+          "cash": 8919,
+          "profit": 518,
+          "rating": 90,
+          "riders": 350,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 54000,
+          "seconds": 2700,
+          "month": 10,
+          "cash": 9092,
+          "profit": 173,
+          "rating": 90,
+          "riders": 387,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 60000,
+          "seconds": 3000,
+          "month": 11,
+          "cash": 9634,
+          "profit": 542,
+          "rating": 95,
+          "riders": 427,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 66000,
+          "seconds": 3300,
+          "month": 12,
+          "cash": 10301,
+          "profit": 667,
+          "rating": 92,
+          "riders": 469,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 72000,
+          "seconds": 3600,
+          "month": 13,
+          "cash": 10628,
+          "profit": 327,
+          "rating": 88,
+          "riders": 511,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 78000,
+          "seconds": 3900,
+          "month": 14,
+          "cash": 10479,
+          "profit": -149,
+          "rating": 85,
+          "riders": 552,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 84000,
+          "seconds": 4200,
+          "month": 15,
+          "cash": 10840,
+          "profit": 361,
+          "rating": 91,
+          "riders": 591,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 90000,
+          "seconds": 4500,
+          "month": 16,
+          "cash": 11336,
+          "profit": 496,
+          "rating": 93,
+          "riders": 634,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 96000,
+          "seconds": 4800,
+          "month": 17,
+          "cash": 11366,
+          "profit": 30,
+          "rating": 90,
+          "riders": 672,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 102000,
+          "seconds": 5100,
+          "month": 18,
+          "cash": 11213,
+          "profit": -153,
+          "rating": 89,
+          "riders": 705,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 108000,
+          "seconds": 5400,
+          "month": 19,
+          "cash": 11380,
+          "profit": 167,
+          "rating": 91,
+          "riders": 751,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 114000,
+          "seconds": 5700,
+          "month": 20,
+          "cash": 11602,
+          "profit": 222,
+          "rating": 91,
+          "riders": 796,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 120000,
+          "seconds": 6000,
+          "month": 21,
+          "cash": 11633,
+          "profit": 31,
+          "rating": 91,
+          "riders": 839,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 126000,
+          "seconds": 6300,
+          "month": 22,
+          "cash": 11392,
+          "profit": -241,
+          "rating": 89,
+          "riders": 881,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 132000,
+          "seconds": 6600,
+          "month": 23,
+          "cash": 11343,
+          "profit": -49,
+          "rating": 92,
+          "riders": 917,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 138000,
+          "seconds": 6900,
+          "month": 24,
+          "cash": 11479,
+          "profit": 136,
+          "rating": 90,
+          "riders": 932,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 144000,
+          "seconds": 7200,
+          "month": 25,
+          "cash": 11174,
+          "profit": -305,
+          "rating": 94,
+          "riders": 945,
+          "complete": false,
+          "failed": true,
+          "debt": 0,
+          "types": 8
+        }
+      ],
+      "counts": [
+        [
+          "carousel",
+          462,
+          0
+        ],
+        [
+          "coaster",
+          945,
+          0
+        ],
+        [
+          "drink",
+          0,
+          3165
+        ],
+        [
+          "snack",
+          0,
+          1905
+        ],
+        [
+          "toilet",
+          0,
+          1582
+        ],
+        [
+          "balloon",
+          666,
+          0
+        ],
+        [
+          "train",
+          344,
+          0
+        ],
+        [
+          "bumper",
+          1061,
+          0
+        ],
+        [
+          "swing",
+          2113,
+          0
+        ],
+        [
+          "dark",
+          898,
+          0
+        ],
+        [
+          "junior",
+          1045,
+          0
+        ]
+      ]
+    },
+    {
+      "park": 3,
+      "policy": "price+2, coaster10, repay above2500 reserve",
+      "setup": {
+        "park": 3,
+        "name": "막차가 떠난 유원지",
+        "cash": 7210,
+        "issue": "",
+        "test": {
+          "ok": true,
+          "ex": 3.852199622160289,
+          "intensity": 3.9872836473532
+        },
+        "open": true,
+        "decisions": [
+          "drink@4,2",
+          "snack@5,2",
+          "toilet@6,2",
+          "balloon@20,2",
+          "train@4,4",
+          "bumper@8,4"
+        ],
+        "initialDebt": 12000
+      },
+      "rows": [
+        {
+          "tick": 6000,
+          "seconds": 300,
+          "month": 2,
+          "cash": 1556,
+          "profit": -374,
+          "rating": 84,
+          "riders": 33,
+          "complete": false,
+          "failed": false,
+          "debt": 6720,
+          "types": 5
+        },
+        {
+          "tick": 12000,
+          "seconds": 600,
+          "month": 3,
+          "cash": 2447,
+          "profit": 1160,
+          "rating": 90,
+          "riders": 89,
+          "complete": false,
+          "failed": false,
+          "debt": 6451,
+          "types": 5
+        },
+        {
+          "tick": 18000,
+          "seconds": 900,
+          "month": 4,
+          "cash": 3350,
+          "profit": 1161,
+          "rating": 91,
+          "riders": 137,
+          "complete": false,
+          "failed": false,
+          "debt": 6193,
+          "types": 5
+        },
+        {
+          "tick": 24000,
+          "seconds": 1200,
+          "month": 5,
+          "cash": 3136,
+          "profit": 994,
+          "rating": 87,
+          "riders": 193,
+          "complete": false,
+          "failed": false,
+          "debt": 4985,
+          "types": 5
+        },
+        {
+          "tick": 30000,
+          "seconds": 1500,
+          "month": 6,
+          "cash": 2674,
+          "profit": 697,
+          "rating": 89,
+          "riders": 249,
+          "complete": false,
+          "failed": false,
+          "debt": 3826,
+          "types": 5
+        },
+        {
+          "tick": 36000,
+          "seconds": 1800,
+          "month": 7,
+          "cash": 3021,
+          "profit": 980,
+          "rating": 88,
+          "riders": 297,
+          "complete": false,
+          "failed": false,
+          "debt": 3193,
+          "types": 5
+        },
+        {
+          "tick": 42000,
+          "seconds": 2100,
+          "month": 8,
+          "cash": 2889,
+          "profit": 968,
+          "rating": 87,
+          "riders": 353,
+          "complete": false,
+          "failed": false,
+          "debt": 2093,
+          "types": 5
+        },
+        {
+          "tick": 48000,
+          "seconds": 2400,
+          "month": 9,
+          "cash": 3051,
+          "profit": 762,
+          "rating": 86,
+          "riders": 409,
+          "complete": false,
+          "failed": false,
+          "debt": 1493,
+          "types": 5
+        },
+        {
+          "tick": 54000,
+          "seconds": 2700,
+          "month": 10,
+          "cash": 2416,
+          "profit": 465,
+          "rating": 85,
+          "riders": 454,
+          "complete": false,
+          "failed": false,
+          "debt": 393,
+          "types": 5
+        },
+        {
+          "tick": 60000,
+          "seconds": 3000,
+          "month": 11,
+          "cash": 3183,
+          "profit": 867,
+          "rating": 91,
+          "riders": 499,
+          "complete": false,
+          "failed": false,
+          "debt": 293,
+          "types": 5
+        },
+        {
+          "tick": 66000,
+          "seconds": 3300,
+          "month": 12,
+          "cash": 3903,
+          "profit": 820,
+          "rating": 85,
+          "riders": 538,
+          "complete": false,
+          "failed": false,
+          "debt": 193,
+          "types": 5
+        },
+        {
+          "tick": 72000,
+          "seconds": 3600,
+          "month": 13,
+          "cash": 4443,
+          "profit": 640,
+          "rating": 91,
+          "riders": 578,
+          "complete": false,
+          "failed": false,
+          "debt": 93,
+          "types": 5
+        },
+        {
+          "tick": 78000,
+          "seconds": 3900,
+          "month": 14,
+          "cash": 4664,
+          "profit": 314,
+          "rating": 87,
+          "riders": 621,
+          "complete": true,
+          "failed": false,
+          "debt": 0,
+          "types": 5
+        }
+      ],
+      "counts": [
+        [
+          "carousel",
+          669,
+          0
+        ],
+        [
+          "coaster",
+          621,
+          0
+        ],
+        [
+          "drink",
+          0,
+          1437
+        ],
+        [
+          "snack",
+          0,
+          855
+        ],
+        [
+          "toilet",
+          0,
+          684
+        ],
+        [
+          "balloon",
+          657,
+          0
+        ],
+        [
+          "train",
+          297,
+          0
+        ],
+        [
+          "bumper",
+          1089,
+          0
+        ]
+      ]
+    },
+    {
+      "park": 5,
+      "policy": "price+2, coaster10",
+      "setup": {
+        "park": 5,
+        "name": "겨울 호수의 불빛",
+        "cash": 9810,
+        "issue": "",
+        "test": {
+          "ok": true,
+          "ex": 3.852199622160289,
+          "intensity": 3.9872836473532
+        },
+        "open": true,
+        "decisions": [
+          "drink@4,2",
+          "snack@5,2",
+          "toilet@6,2",
+          "balloon@20,2",
+          "train@4,4",
+          "bumper@8,4",
+          "swing@13,4"
+        ],
+        "initialDebt": 3000
+      },
+      "rows": [
+        {
+          "tick": 6000,
+          "seconds": 300,
+          "month": 2,
+          "cash": 8854,
+          "profit": -836,
+          "rating": 93,
+          "riders": 16,
+          "complete": false,
+          "failed": false,
+          "debt": 2880,
+          "types": 6
+        },
+        {
+          "tick": 12000,
+          "seconds": 600,
+          "month": 3,
+          "cash": 9223,
+          "profit": 484,
+          "rating": 92,
+          "riders": 55,
+          "complete": false,
+          "failed": false,
+          "debt": 2765,
+          "types": 6
+        },
+        {
+          "tick": 18000,
+          "seconds": 900,
+          "month": 4,
+          "cash": 9360,
+          "profit": 248,
+          "rating": 91,
+          "riders": 99,
+          "complete": false,
+          "failed": false,
+          "debt": 2654,
+          "types": 6
+        },
+        {
+          "tick": 24000,
+          "seconds": 1200,
+          "month": 5,
+          "cash": 9510,
+          "profit": 256,
+          "rating": 90,
+          "riders": 143,
+          "complete": false,
+          "failed": false,
+          "debt": 2548,
+          "types": 6
+        },
+        {
+          "tick": 30000,
+          "seconds": 1500,
+          "month": 6,
+          "cash": 9605,
+          "profit": 197,
+          "rating": 90,
+          "riders": 180,
+          "complete": false,
+          "failed": false,
+          "debt": 2446,
+          "types": 6
+        },
+        {
+          "tick": 36000,
+          "seconds": 1800,
+          "month": 7,
+          "cash": 9824,
+          "profit": 319,
+          "rating": 93,
+          "riders": 221,
+          "complete": false,
+          "failed": false,
+          "debt": 2346,
+          "types": 6
+        },
+        {
+          "tick": 42000,
+          "seconds": 2100,
+          "month": 8,
+          "cash": 9690,
+          "profit": -34,
+          "rating": 91,
+          "riders": 262,
+          "complete": false,
+          "failed": false,
+          "debt": 2246,
+          "types": 6
+        },
+        {
+          "tick": 48000,
+          "seconds": 2400,
+          "month": 9,
+          "cash": 9721,
+          "profit": 131,
+          "rating": 94,
+          "riders": 300,
+          "complete": false,
+          "failed": false,
+          "debt": 2146,
+          "types": 6
+        },
+        {
+          "tick": 54000,
+          "seconds": 2700,
+          "month": 10,
+          "cash": 9488,
+          "profit": -133,
+          "rating": 92,
+          "riders": 327,
+          "complete": false,
+          "failed": false,
+          "debt": 2046,
+          "types": 6
+        },
+        {
+          "tick": 60000,
+          "seconds": 3000,
+          "month": 11,
+          "cash": 9430,
+          "profit": 42,
+          "rating": 90,
+          "riders": 376,
+          "complete": false,
+          "failed": false,
+          "debt": 1946,
+          "types": 6
+        },
+        {
+          "tick": 66000,
+          "seconds": 3300,
+          "month": 12,
+          "cash": 9173,
+          "profit": -157,
+          "rating": 91,
+          "riders": 422,
+          "complete": false,
+          "failed": false,
+          "debt": 1846,
+          "types": 6
+        },
+        {
+          "tick": 72000,
+          "seconds": 3600,
+          "month": 13,
+          "cash": 8931,
+          "profit": -142,
+          "rating": 89,
+          "riders": 466,
+          "complete": false,
+          "failed": false,
+          "debt": 1746,
+          "types": 6
+        },
+        {
+          "tick": 78000,
+          "seconds": 3900,
+          "month": 14,
+          "cash": 8644,
+          "profit": -187,
+          "rating": 92,
+          "riders": 502,
+          "complete": false,
+          "failed": false,
+          "debt": 1646,
+          "types": 6
+        },
+        {
+          "tick": 84000,
+          "seconds": 4200,
+          "month": 15,
+          "cash": 8416,
+          "profit": -128,
+          "rating": 90,
+          "riders": 537,
+          "complete": false,
+          "failed": false,
+          "debt": 1546,
+          "types": 6
+        },
+        {
+          "tick": 85740,
+          "seconds": 4287,
+          "month": 15,
+          "cash": 9093,
+          "profit": -128,
+          "rating": 91,
+          "riders": 552,
+          "complete": true,
+          "failed": false,
+          "debt": 1546,
+          "types": 6
+        }
+      ],
+      "counts": [
+        [
+          "carousel",
+          396,
+          0
+        ],
+        [
+          "coaster",
+          552,
+          0
+        ],
+        [
+          "drink",
+          0,
+          1287
+        ],
+        [
+          "snack",
+          0,
+          777
+        ],
+        [
+          "toilet",
+          0,
+          632
+        ],
+        [
+          "balloon",
+          439,
+          0
+        ],
+        [
+          "train",
+          185,
+          0
+        ],
+        [
+          "bumper",
+          649,
+          0
+        ],
+        [
+          "swing",
+          951,
+          0
+        ]
+      ]
+    },
+    {
+      "park": 7,
+      "policy": "price+2, coaster10, repay above3000 reserve",
+      "setup": {
+        "park": 7,
+        "name": "여덟 호수의 약속",
+        "cash": 9010,
+        "issue": "",
+        "test": {
+          "ok": true,
+          "ex": 3.852199622160289,
+          "intensity": 3.9872836473532
+        },
+        "open": true,
+        "decisions": [
+          "drink@4,2",
+          "snack@5,2",
+          "toilet@6,2",
+          "balloon@20,2",
+          "train@4,4",
+          "bumper@8,4",
+          "swing@13,4",
+          "dark@16,4",
+          "junior@19,4"
+        ],
+        "initialDebt": 4500
+      },
+      "rows": [
+        {
+          "tick": 6000,
+          "seconds": 300,
+          "month": 2,
+          "cash": 3477,
+          "profit": -1033,
+          "rating": 84,
+          "riders": 26,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 12000,
+          "seconds": 600,
+          "month": 3,
+          "cash": 4297,
+          "profit": 820,
+          "rating": 87,
+          "riders": 68,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 18000,
+          "seconds": 900,
+          "month": 4,
+          "cash": 5374,
+          "profit": 1077,
+          "rating": 92,
+          "riders": 123,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 24000,
+          "seconds": 1200,
+          "month": 5,
+          "cash": 6150,
+          "profit": 776,
+          "rating": 88,
+          "riders": 164,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 30000,
+          "seconds": 1500,
+          "month": 6,
+          "cash": 6467,
+          "profit": 317,
+          "rating": 89,
+          "riders": 207,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 36000,
+          "seconds": 1800,
+          "month": 7,
+          "cash": 7426,
+          "profit": 959,
+          "rating": 93,
+          "riders": 253,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 42000,
+          "seconds": 2100,
+          "month": 8,
+          "cash": 8401,
+          "profit": 975,
+          "rating": 92,
+          "riders": 307,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 48000,
+          "seconds": 2400,
+          "month": 9,
+          "cash": 8919,
+          "profit": 518,
+          "rating": 90,
+          "riders": 350,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 54000,
+          "seconds": 2700,
+          "month": 10,
+          "cash": 9092,
+          "profit": 173,
+          "rating": 90,
+          "riders": 387,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 60000,
+          "seconds": 3000,
+          "month": 11,
+          "cash": 9634,
+          "profit": 542,
+          "rating": 95,
+          "riders": 427,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 66000,
+          "seconds": 3300,
+          "month": 12,
+          "cash": 10301,
+          "profit": 667,
+          "rating": 92,
+          "riders": 469,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 72000,
+          "seconds": 3600,
+          "month": 13,
+          "cash": 10628,
+          "profit": 327,
+          "rating": 88,
+          "riders": 511,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 78000,
+          "seconds": 3900,
+          "month": 14,
+          "cash": 10479,
+          "profit": -149,
+          "rating": 85,
+          "riders": 552,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 84000,
+          "seconds": 4200,
+          "month": 15,
+          "cash": 10840,
+          "profit": 361,
+          "rating": 91,
+          "riders": 591,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 90000,
+          "seconds": 4500,
+          "month": 16,
+          "cash": 11336,
+          "profit": 496,
+          "rating": 93,
+          "riders": 634,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 96000,
+          "seconds": 4800,
+          "month": 17,
+          "cash": 11366,
+          "profit": 30,
+          "rating": 90,
+          "riders": 672,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 102000,
+          "seconds": 5100,
+          "month": 18,
+          "cash": 11213,
+          "profit": -153,
+          "rating": 89,
+          "riders": 705,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 108000,
+          "seconds": 5400,
+          "month": 19,
+          "cash": 11380,
+          "profit": 167,
+          "rating": 91,
+          "riders": 751,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 114000,
+          "seconds": 5700,
+          "month": 20,
+          "cash": 11602,
+          "profit": 222,
+          "rating": 91,
+          "riders": 796,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 120000,
+          "seconds": 6000,
+          "month": 21,
+          "cash": 11633,
+          "profit": 31,
+          "rating": 91,
+          "riders": 839,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 126000,
+          "seconds": 6300,
+          "month": 22,
+          "cash": 11392,
+          "profit": -241,
+          "rating": 89,
+          "riders": 881,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 132000,
+          "seconds": 6600,
+          "month": 23,
+          "cash": 11343,
+          "profit": -49,
+          "rating": 92,
+          "riders": 917,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 138000,
+          "seconds": 6900,
+          "month": 24,
+          "cash": 11479,
+          "profit": 136,
+          "rating": 90,
+          "riders": 932,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 144000,
+          "seconds": 7200,
+          "month": 25,
+          "cash": 11174,
+          "profit": -305,
+          "rating": 94,
+          "riders": 945,
+          "complete": false,
+          "failed": true,
+          "debt": 0,
+          "types": 8
+        }
+      ],
+      "counts": [
+        [
+          "carousel",
+          462,
+          0
+        ],
+        [
+          "coaster",
+          945,
+          0
+        ],
+        [
+          "drink",
+          0,
+          3165
+        ],
+        [
+          "snack",
+          0,
+          1905
+        ],
+        [
+          "toilet",
+          0,
+          1582
+        ],
+        [
+          "balloon",
+          666,
+          0
+        ],
+        [
+          "train",
+          344,
+          0
+        ],
+        [
+          "bumper",
+          1061,
+          0
+        ],
+        [
+          "swing",
+          2113,
+          0
+        ],
+        [
+          "dark",
+          898,
+          0
+        ],
+        [
+          "junior",
+          1045,
+          0
+        ]
+      ]
+    },
+    {
+      "park": 7,
+      "policy": "price+2, coaster10, early debt payoff; month10 themes; month17 refurbishment",
+      "decisions": [
+        "month10: themes3300",
+        "month17: all rides refurbishment180 each"
+      ],
+      "setup": {
+        "park": 7,
+        "name": "여덟 호수의 약속",
+        "cash": 9010,
+        "issue": "",
+        "test": {
+          "ok": true,
+          "ex": 3.852199622160289,
+          "intensity": 3.9872836473532
+        },
+        "open": true,
+        "decisions": [
+          "drink@4,2",
+          "snack@5,2",
+          "toilet@6,2",
+          "balloon@20,2",
+          "train@4,4",
+          "bumper@8,4",
+          "swing@13,4",
+          "dark@16,4",
+          "junior@19,4"
+        ],
+        "initialDebt": 4500
+      },
+      "rows": [
+        {
+          "tick": 6000,
+          "seconds": 300,
+          "month": 2,
+          "cash": 3477,
+          "profit": -1033,
+          "rating": 84,
+          "riders": 26,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 12000,
+          "seconds": 600,
+          "month": 3,
+          "cash": 4297,
+          "profit": 820,
+          "rating": 87,
+          "riders": 68,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 18000,
+          "seconds": 900,
+          "month": 4,
+          "cash": 5374,
+          "profit": 1077,
+          "rating": 92,
+          "riders": 123,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 24000,
+          "seconds": 1200,
+          "month": 5,
+          "cash": 6150,
+          "profit": 776,
+          "rating": 88,
+          "riders": 164,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 30000,
+          "seconds": 1500,
+          "month": 6,
+          "cash": 6467,
+          "profit": 317,
+          "rating": 89,
+          "riders": 207,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 36000,
+          "seconds": 1800,
+          "month": 7,
+          "cash": 7426,
+          "profit": 959,
+          "rating": 93,
+          "riders": 253,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 42000,
+          "seconds": 2100,
+          "month": 8,
+          "cash": 8401,
+          "profit": 975,
+          "rating": 92,
+          "riders": 307,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 48000,
+          "seconds": 2400,
+          "month": 9,
+          "cash": 8919,
+          "profit": 518,
+          "rating": 90,
+          "riders": 350,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 54000,
+          "seconds": 2700,
+          "month": 10,
+          "cash": 9092,
+          "profit": 173,
+          "rating": 90,
+          "riders": 387,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 60000,
+          "seconds": 3000,
+          "month": 11,
+          "cash": 6538,
+          "profit": 746,
+          "rating": 92,
+          "riders": 433,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 66000,
+          "seconds": 3300,
+          "month": 12,
+          "cash": 7717,
+          "profit": 1179,
+          "rating": 91,
+          "riders": 473,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 72000,
+          "seconds": 3600,
+          "month": 13,
+          "cash": 8410,
+          "profit": 693,
+          "rating": 91,
+          "riders": 519,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 78000,
+          "seconds": 3900,
+          "month": 14,
+          "cash": 8762,
+          "profit": 352,
+          "rating": 93,
+          "riders": 561,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 84000,
+          "seconds": 4200,
+          "month": 15,
+          "cash": 9792,
+          "profit": 1030,
+          "rating": 88,
+          "riders": 615,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 90000,
+          "seconds": 4500,
+          "month": 16,
+          "cash": 10487,
+          "profit": 695,
+          "rating": 92,
+          "riders": 661,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 96000,
+          "seconds": 4800,
+          "month": 17,
+          "cash": 11092,
+          "profit": 605,
+          "rating": 90,
+          "riders": 703,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 102000,
+          "seconds": 5100,
+          "month": 18,
+          "cash": 9509,
+          "profit": 397,
+          "rating": 91,
+          "riders": 742,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 108000,
+          "seconds": 5400,
+          "month": 19,
+          "cash": 10399,
+          "profit": 890,
+          "rating": 90,
+          "riders": 781,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 114000,
+          "seconds": 5700,
+          "month": 20,
+          "cash": 11112,
+          "profit": 713,
+          "rating": 88,
+          "riders": 824,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 120000,
+          "seconds": 6000,
+          "month": 21,
+          "cash": 11761,
+          "profit": 649,
+          "rating": 86,
+          "riders": 862,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        },
+        {
+          "tick": 125080,
+          "seconds": 6254,
+          "month": 21,
+          "cash": 14811,
+          "profit": 649,
+          "rating": 94,
+          "riders": 907,
+          "complete": true,
+          "failed": false,
+          "debt": 0,
+          "types": 8
+        }
+      ]
+    },
+    {
+      "park": 0,
+      "policy": "default price",
+      "setup": {
+        "park": 0,
+        "name": "다시 여는 호숫가",
+        "cash": 2460,
+        "issue": "",
+        "test": {
+          "ok": true,
+          "ex": 3.852199622160289,
+          "intensity": 3.9872836473532
+        },
+        "open": true,
+        "decisions": [
+          "drink@4,2",
+          "snack@5,2",
+          "toilet@6,2"
+        ],
+        "initialDebt": 0
+      },
+      "rows": [
+        {
+          "tick": 6000,
+          "seconds": 300,
+          "month": 2,
+          "cash": 2301,
+          "profit": -159,
+          "rating": 85,
+          "riders": 33,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 2
+        },
+        {
+          "tick": 12000,
+          "seconds": 600,
+          "month": 3,
+          "cash": 2522,
+          "profit": 221,
+          "rating": 88,
+          "riders": 89,
+          "complete": false,
+          "failed": false,
+          "debt": 0,
+          "types": 2
+        },
+        {
+          "tick": 13400,
+          "seconds": 670,
+          "month": 3,
+          "cash": 2851,
+          "profit": 221,
+          "rating": 87,
+          "riders": 105,
+          "complete": true,
+          "failed": false,
+          "debt": 0,
+          "types": 2
+        }
+      ],
+      "counts": [
+        [
+          "carousel",
+          161,
+          0
+        ],
+        [
+          "coaster",
+          105,
+          0
+        ],
+        [
+          "drink",
+          0,
+          204
+        ],
+        [
+          "snack",
+          0,
+          116
+        ],
+        [
+          "toilet",
+          0,
+          65
+        ]
+      ]
+    },
+    {
+      "park": 1,
+      "policy": "default price",
+      "setup": {
+        "park": 1,
+        "name": "절벽 우체국",
+        "cash": 4445,
+        "issue": "",
+        "test": {
+          "ok": true,
+          "ex": 6.273379479281585,
+          "intensity": 6.5750606920411645
+        },
+        "open": true,
+        "decisions": [
+          "drink@4,2",
+          "snack@5,2",
+          "toilet@6,2",
+          "balloon@20,2"
+        ],
+        "initialDebt": 2000
+      },
+      "rows": [
+        {
+          "tick": 6000,
+          "seconds": 300,
+          "month": 2,
+          "cash": 4145,
+          "profit": -200,
+          "rating": 85,
+          "riders": 34,
+          "complete": false,
+          "failed": false,
+          "debt": 1900,
+          "types": 3
+        },
+        {
+          "tick": 12000,
+          "seconds": 600,
+          "month": 3,
+          "cash": 4449,
+          "profit": 404,
+          "rating": 93,
+          "riders": 90,
+          "complete": false,
+          "failed": false,
+          "debt": 1800,
+          "types": 3
+        },
+        {
+          "tick": 18000,
+          "seconds": 900,
+          "month": 4,
+          "cash": 4480,
+          "profit": 131,
+          "rating": 93,
+          "riders": 138,
+          "complete": false,
+          "failed": false,
+          "debt": 1700,
+          "types": 3
+        },
+        {
+          "tick": 24000,
+          "seconds": 1200,
+          "month": 5,
+          "cash": 4646,
+          "profit": 266,
+          "rating": 91,
+          "riders": 194,
+          "complete": false,
+          "failed": false,
+          "debt": 1600,
+          "types": 3
+        },
+        {
+          "tick": 30000,
+          "seconds": 1500,
+          "month": 6,
+          "cash": 4811,
+          "profit": 265,
+          "rating": 94,
+          "riders": 250,
+          "complete": false,
+          "failed": false,
+          "debt": 1500,
+          "types": 3
+        },
+        {
+          "tick": 36000,
+          "seconds": 1800,
+          "month": 7,
+          "cash": 4901,
+          "profit": 190,
+          "rating": 90,
+          "riders": 298,
+          "complete": false,
+          "failed": false,
+          "debt": 1400,
+          "types": 2
+        },
+        {
+          "tick": 36420,
+          "seconds": 1821,
+          "month": 7,
+          "cash": 4944,
+          "profit": 190,
+          "rating": 94,
+          "riders": 306,
+          "complete": true,
+          "failed": false,
+          "debt": 1400,
+          "types": 3
+        }
+      ],
+      "counts": [
+        [
+          "carousel",
+          545,
+          0
+        ],
+        [
+          "coaster",
+          306,
+          0
+        ],
+        [
+          "drink",
+          0,
+          694
+        ],
+        [
+          "snack",
+          0,
+          406
+        ],
+        [
+          "toilet",
+          0,
+          280
+        ],
+        [
+          "balloon",
+          380,
+          0
+        ]
+      ]
+    },
+    {
+      "park": 2,
+      "policy": "price+1/coaster8",
+      "setup": {
+        "park": 2,
+        "name": "비 오는 바닷가",
+        "cash": 6510,
+        "issue": "",
+        "test": {
+          "ok": true,
+          "ex": 3.852199622160289,
+          "intensity": 3.9872836473532
+        },
+        "open": true,
+        "decisions": [
+          "drink@4,2",
+          "snack@5,2",
+          "toilet@6,2",
+          "balloon@20,2",
+          "train@4,4"
+        ],
+        "initialDebt": 1000
+      },
+      "rows": [
+        {
+          "tick": 6000,
+          "seconds": 300,
+          "month": 2,
+          "cash": 6053,
+          "profit": -357,
+          "rating": 85,
+          "riders": 33,
+          "complete": false,
+          "failed": false,
+          "debt": 900,
+          "types": 4
+        },
+        {
+          "tick": 12000,
+          "seconds": 600,
+          "month": 3,
+          "cash": 6513,
+          "profit": 560,
+          "rating": 90,
+          "riders": 89,
+          "complete": false,
+          "failed": false,
+          "debt": 800,
+          "types": 4
+        },
+        {
+          "tick": 18000,
+          "seconds": 900,
+          "month": 4,
+          "cash": 6894,
+          "profit": 481,
+          "rating": 88,
+          "riders": 145,
+          "complete": false,
+          "failed": false,
+          "debt": 700,
+          "types": 4
+        },
+        {
+          "tick": 24000,
+          "seconds": 1200,
+          "month": 5,
+          "cash": 7275,
+          "profit": 481,
+          "rating": 85,
+          "riders": 193,
+          "complete": false,
+          "failed": false,
+          "debt": 600,
+          "types": 4
+        },
+        {
+          "tick": 30000,
+          "seconds": 1500,
+          "month": 6,
+          "cash": 7535,
+          "profit": 360,
+          "rating": 89,
+          "riders": 249,
+          "complete": false,
+          "failed": false,
+          "debt": 500,
+          "types": 4
+        },
+        {
+          "tick": 30520,
+          "seconds": 1526,
+          "month": 6,
+          "cash": 7748,
+          "profit": 360,
+          "rating": 94,
+          "riders": 257,
+          "complete": true,
+          "failed": false,
+          "debt": 500,
+          "types": 4
+        }
+      ],
+      "counts": [
+        [
+          "carousel",
+          411,
+          0
+        ],
+        [
+          "coaster",
+          257,
+          0
+        ],
+        [
+          "drink",
+          0,
+          556
+        ],
+        [
+          "snack",
+          0,
+          324
+        ],
+        [
+          "toilet",
+          0,
+          222
+        ],
+        [
+          "balloon",
+          290,
+          0
+        ],
+        [
+          "train",
+          113,
+          0
+        ]
+      ]
+    },
+    {
+      "park": 4,
+      "policy": "price+1/coaster8",
+      "setup": {
+        "park": 4,
+        "name": "숲속 가족 축제",
+        "cash": 9410,
+        "issue": "",
+        "test": {
+          "ok": true,
+          "ex": 3.852199622160289,
+          "intensity": 3.9872836473532
+        },
+        "open": true,
+        "decisions": [
+          "drink@4,2",
+          "snack@5,2",
+          "toilet@6,2",
+          "balloon@20,2",
+          "train@4,4",
+          "bumper@8,4"
+        ],
+        "initialDebt": 1500
+      },
+      "rows": [
+        {
+          "tick": 6000,
+          "seconds": 300,
+          "month": 2,
+          "cash": 8844,
+          "profit": -466,
+          "rating": 83,
+          "riders": 33,
+          "complete": false,
+          "failed": false,
+          "debt": 1400,
+          "types": 5
+        },
+        {
+          "tick": 12000,
+          "seconds": 600,
+          "month": 3,
+          "cash": 9240,
+          "profit": 496,
+          "rating": 92,
+          "riders": 81,
+          "complete": false,
+          "failed": false,
+          "debt": 1300,
+          "types": 5
+        },
+        {
+          "tick": 18000,
+          "seconds": 900,
+          "month": 4,
+          "cash": 9696,
+          "profit": 556,
+          "rating": 88,
+          "riders": 137,
+          "complete": false,
+          "failed": false,
+          "debt": 1200,
+          "types": 5
+        },
+        {
+          "tick": 24000,
+          "seconds": 1200,
+          "month": 5,
+          "cash": 9751,
+          "profit": 155,
+          "rating": 93,
+          "riders": 193,
+          "complete": false,
+          "failed": false,
+          "debt": 1100,
+          "types": 5
+        },
+        {
+          "tick": 30000,
+          "seconds": 1500,
+          "month": 6,
+          "cash": 10085,
+          "profit": 434,
+          "rating": 93,
+          "riders": 241,
+          "complete": false,
+          "failed": false,
+          "debt": 1000,
+          "types": 5
+        },
+        {
+          "tick": 36000,
+          "seconds": 1800,
+          "month": 7,
+          "cash": 10458,
+          "profit": 473,
+          "rating": 90,
+          "riders": 297,
+          "complete": false,
+          "failed": false,
+          "debt": 900,
+          "types": 5
+        },
+        {
+          "tick": 42000,
+          "seconds": 2100,
+          "month": 8,
+          "cash": 10830,
+          "profit": 472,
+          "rating": 91,
+          "riders": 353,
+          "complete": false,
+          "failed": false,
+          "debt": 800,
+          "types": 5
+        },
+        {
+          "tick": 48000,
+          "seconds": 2400,
+          "month": 9,
+          "cash": 10586,
+          "profit": -144,
+          "rating": 92,
+          "riders": 401,
+          "complete": false,
+          "failed": false,
+          "debt": 700,
+          "types": 5
+        },
+        {
+          "tick": 53540,
+          "seconds": 2677,
+          "month": 9,
+          "cash": 12739,
+          "profit": -144,
+          "rating": 92,
+          "riders": 457,
+          "complete": true,
+          "failed": false,
+          "debt": 700,
+          "types": 5
+        }
+      ],
+      "counts": [
+        [
+          "carousel",
+          410,
+          0
+        ],
+        [
+          "coaster",
+          457,
+          0
+        ],
+        [
+          "drink",
+          0,
+          1073
+        ],
+        [
+          "snack",
+          0,
+          601
+        ],
+        [
+          "toilet",
+          0,
+          457
+        ],
+        [
+          "balloon",
+          438,
+          0
+        ],
+        [
+          "train",
+          173,
+          0
+        ],
+        [
+          "bumper",
+          729,
+          0
+        ]
+      ]
+    },
+    {
+      "park": 6,
+      "policy": "price+1/coaster8",
+      "setup": {
+        "park": 6,
+        "name": "오래된 정원 박람회",
+        "cash": 6310,
+        "issue": "",
+        "test": {
+          "ok": true,
+          "ex": 3.852199622160289,
+          "intensity": 3.9872836473532
+        },
+        "open": true,
+        "decisions": [
+          "drink@4,2",
+          "snack@5,2",
+          "toilet@6,2",
+          "balloon@20,2",
+          "train@4,4",
+          "bumper@8,4",
+          "swing@13,4",
+          "dark@16,4"
+        ],
+        "initialDebt": 2000
+      },
+      "rows": [
+        {
+          "tick": 6000,
+          "seconds": 300,
+          "month": 2,
+          "cash": 5545,
+          "profit": -665,
+          "rating": 85,
+          "riders": 27,
+          "complete": false,
+          "failed": false,
+          "debt": 1900,
+          "types": 7
+        },
+        {
+          "tick": 12000,
+          "seconds": 600,
+          "month": 3,
+          "cash": 6141,
+          "profit": 696,
+          "rating": 93,
+          "riders": 83,
+          "complete": false,
+          "failed": false,
+          "debt": 1800,
+          "types": 7
+        },
+        {
+          "tick": 18000,
+          "seconds": 900,
+          "month": 4,
+          "cash": 7107,
+          "profit": 1066,
+          "rating": 95,
+          "riders": 131,
+          "complete": false,
+          "failed": false,
+          "debt": 1700,
+          "types": 7
+        },
+        {
+          "tick": 24000,
+          "seconds": 1200,
+          "month": 5,
+          "cash": 7732,
+          "profit": 725,
+          "rating": 95,
+          "riders": 187,
+          "complete": false,
+          "failed": false,
+          "debt": 1600,
+          "types": 7
+        },
+        {
+          "tick": 30000,
+          "seconds": 1500,
+          "month": 6,
+          "cash": 8163,
+          "profit": 531,
+          "rating": 95,
+          "riders": 235,
+          "complete": false,
+          "failed": false,
+          "debt": 1500,
+          "types": 7
+        },
+        {
+          "tick": 36000,
+          "seconds": 1800,
+          "month": 7,
+          "cash": 8693,
+          "profit": 630,
+          "rating": 93,
+          "riders": 291,
+          "complete": false,
+          "failed": false,
+          "debt": 1400,
+          "types": 7
+        },
+        {
+          "tick": 42000,
+          "seconds": 2100,
+          "month": 8,
+          "cash": 9379,
+          "profit": 786,
+          "rating": 97,
+          "riders": 347,
+          "complete": false,
+          "failed": false,
+          "debt": 1300,
+          "types": 7
+        },
+        {
+          "tick": 48000,
+          "seconds": 2400,
+          "month": 9,
+          "cash": 9602,
+          "profit": 323,
+          "rating": 96,
+          "riders": 395,
+          "complete": false,
+          "failed": false,
+          "debt": 1200,
+          "types": 7
+        },
+        {
+          "tick": 54000,
+          "seconds": 2700,
+          "month": 10,
+          "cash": 9934,
+          "profit": 432,
+          "rating": 92,
+          "riders": 451,
+          "complete": false,
+          "failed": false,
+          "debt": 1100,
+          "types": 7
+        },
+        {
+          "tick": 60000,
+          "seconds": 3000,
+          "month": 11,
+          "cash": 10253,
+          "profit": 419,
+          "rating": 97,
+          "riders": 499,
+          "complete": false,
+          "failed": false,
+          "debt": 1000,
+          "types": 7
+        },
+        {
+          "tick": 66000,
+          "seconds": 3300,
+          "month": 12,
+          "cash": 10747,
+          "profit": 594,
+          "rating": 93,
+          "riders": 555,
+          "complete": false,
+          "failed": false,
+          "debt": 900,
+          "types": 7
+        },
+        {
+          "tick": 72000,
+          "seconds": 3600,
+          "month": 13,
+          "cash": 10952,
+          "profit": 305,
+          "rating": 92,
+          "riders": 610,
+          "complete": false,
+          "failed": false,
+          "debt": 800,
+          "types": 7
+        },
+        {
+          "tick": 76580,
+          "seconds": 3829,
+          "month": 13,
+          "cash": 13362,
+          "profit": 305,
+          "rating": 97,
+          "riders": 650,
+          "complete": true,
+          "failed": false,
+          "debt": 800,
+          "types": 7
+        }
+      ],
+      "counts": [
+        [
+          "carousel",
+          410,
+          0
+        ],
+        [
+          "coaster",
+          650,
+          0
+        ],
+        [
+          "drink",
+          0,
+          2071
+        ],
+        [
+          "snack",
+          0,
+          1173
+        ],
+        [
+          "toilet",
+          0,
+          946
+        ],
+        [
+          "balloon",
+          468,
+          0
+        ],
+        [
+          "train",
+          244,
+          0
+        ],
+        [
+          "bumper",
+          888,
+          0
+        ],
+        [
+          "swing",
+          1210,
+          0
+        ],
+        [
+          "dark",
+          606,
+          0
+        ]
+      ]
+    }
+  ],
+  "multiTrain": {
+    "faults": [],
+    "ticks": 60000,
+    "count": 485,
+    "paid": 3006,
+    "aboard": 16,
+    "queued": 0,
+    "error": ""
+  },
+  "regression": {
+    "deterministic": true,
+    "schema": 4,
+    "build": "1.2",
+    "drain": {
+      "ticks": 1130,
+      "aboard": 0,
+      "count": 597,
+      "paid": 3582,
+      "trains": [
+        {
+          "block": -1,
+          "left": 0,
+          "riders": []
+        },
+        {
+          "block": -1,
+          "left": 0,
+          "riders": []
+        }
+      ]
+    },
+    "reopenedCount": 633,
+    "reopenedAboard": 13,
+    "error": ""
+  },
+  "legacy": {
+    "schema": 4,
+    "cashSame": true,
+    "ridesSame": true,
+    "trackSame": true,
+    "rngSame": true,
+    "coasterOpen": true,
+    "trainDefault": 1,
+    "version": "1.4 Block & Bank",
+    "error": ""
+  },
+  "optionalEast": {
+    "park": 0,
+    "x": 42,
+    "y": 7,
+    "type": "balloon",
+    "ticks": 36000,
+    "riders": 307,
+    "cash": 7061,
+    "objectives": [
+      1,
+      2,
+      3,
+      0
+    ],
+    "masteryPersisted": true
+  },
+  "mobile": {
+    "width": 375,
+    "height": 812,
+    "domWidth": 375,
+    "overflow": false,
+    "nativePreviewPlayed": true,
+    "previewTicks": 2000,
+    "bankEdited": true,
+    "errorText": ""
+  },
+  "limits": [
+    "No 20-hour engagement proof. Successful simulation clocks sum24964seconds; excludes construction/thinking.",
+    "No real-iPhone, audio listening, visual-quality, or target-device frame-time certification.",
+    "Main scenarios still largely completable in shared safe corner. New geography challenge is optional.",
+    "Late profitable plateau remains possible after reinvestment.",
+    "32 optional objectives implemented, not all independently earned in testing.",
+    "Long all-eight synchronous harness batch exceeded20seconds and crashed test tab; individual final scenario calls completed.",
+    "Banking physics and train-block operations are abstractions, not full vehicle-volume/continuous dynamics."
+  ],
+  "verdict": "NOT YET SELLABLE"
+}
+
+QA setup commands (not included in game; no completion fixtures)
+window.qaRuns=[];window.qaSetup=function(idx){testing=null;S=fresh();upgradeState();camp12().index=idx;S.cash=idx?10000+idx*2200:8000;S.debt=parks12[idx][2];S.terrainId=idx;for(var x=20;x<35;x++)if(!water(x,9))S.paths[key(x,9)]=1;for(var y=10;y<35;y++)if(!water(30,y))S.paths[key(30,y)]=1;if(idx===2)for(x=13;x<=29;x++)S.paths[key(x,20)]=1;if(idx===1){delete S.paths['30,15'];delete S.paths['30,16']}recompute();S.speed=0;repairPath();blueprint();if(idx===1){S.draft=newDraft();for(var i=0;i<6;i++)addPiece('lift',true);addPiece('right',true);for(i=0;i<6;i++)addPiece('down',true);while(endpoint(S.draft[S.draft.length-1]).y<22)addPiece('straight',true);addPiece('right',true);while(endpoint(S.draft[S.draft.length-1]).x>10)addPiece('straight',true);addPiece('right',true);while(endpoint(S.draft[S.draft.length-1]).y>11)addPiece('liftflat',true);addPiece('right',true);while(endpoint(S.draft[S.draft.length-1]).x<17)addPiece('liftflat',true);addPiece('brake',true);var runs=[],cur=[];S.draft.forEach(function(p,i){if(p.type==='straight'||p.type==='liftflat')cur.push(i);else{if(cur.length>5)runs.push(cur);cur=[]}});runs.forEach(function(ids){var h=Math.min(7,Math.floor((ids.length-1)/2)),z=0;ids.forEach(function(k,j){var p=S.draft[k];p.z=z;if(j<h){p.type='lift';z++}else if(j<h*2){p.type='down';z--}else p.type='liftflat'})})}S.draft.forEach(function(p){if(p.type==='left'||p.type==='right')p.bank14=30});var issue=trackIssue(S.draft);commitTrack();testTrack();if(testing)advanceTest(testing.began+testing.duration*1000+1000);openCoaster();S.speed=0;window.qaDecisions=[];window.qaBuy=function(t){for(var y=2;y<36;y++)for(var x=4;x<35;x++){var p={type:t,x:x,y:y};if(!canPlace(p)&&S.cash>=defs[t].cost){placement=p;build();S.speed=0;qaDecisions.push(t+'@'+x+','+y);return true}}return false};['drink','snack','toilet'].forEach(qaBuy);hire('cleaner');hire('cleaner');if(idx>2)hire('mechanic');var need=[1,3,4,5,5,6,7,8][idx];['balloon','train','bumper','swing','dark','junior','ship','drop','mine'].some(function(t){if(S.rides.filter(function(r){return defs[r.type].seats}).length>=need)return true;if(unlocked13(t))qaBuy(t);return false});if(idx===6){theme12(0);theme12(1);theme12(2)}S.speed=0;closePanel();return {park:idx,name:park12()[0],cash:S.cash,issue:issue,test:S.test&&{ok:S.test.ok,ex:S.test.excitement,intensity:S.test.intensity},open:S.coasterOpen,decisions:qaDecisions.slice(),initialDebt:S.debt}};window.qaMonth=function(){var before=S.tick;for(var j=0;j<6000;j++){tick();if(camp12().complete||camp12().failed)break}return {tick:S.tick,seconds:S.tick/20,month:S.month,cash:S.cash,profit:S.reports[0]&&S.reports[0].profit,rating:rating().value,riders:S.coasterRiders,complete:camp12().complete,failed:camp12().failed,debt:S.debt,types:S.rides.filter(function(r){return defs[r.type].seats&&r.open&&!r.broken}).length}};
