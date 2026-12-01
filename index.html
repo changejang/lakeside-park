@@ -166,4 +166,17 @@ function remember12(){if(!S.test||!S.test.ok||S.testVersion!==S.version){toast('
 function recall12(i){var d=camp12().designs&&camp12().designs[i];if(!d||testing)return;S.draft=JSON.parse(JSON.stringify(d.track));panelTrack();toast('설계를 초안으로 불러왔어요. 견적을 확인하고 확정·시험하세요.')}
 function forget12(i){if(testing)return;camp12().designs.splice(i,1);save(false);panelTrack()}
 var libraryPanel12=panelTrack;panelTrack=function(){libraryPanel12();if(testing)return;var p=document.createElement('div');p.innerHTML='<h3>여행 설계 보관함</h3><button onclick="remember12()">시험한 내 설계 보관</button><small>다음 공원에서도 초안으로 재사용합니다. 건설비·접속 검사·안전 시험은 생략하지 않습니다.</small>';(camp12().designs||[]).forEach(function(d,i){p.innerHTML+='<div class="card">설계 '+(i+1)+' · 가치 '+d.score+' · 흥미 '+d.excitement.toFixed(1)+'<button onclick="recall12('+i+')">초안 불러오기</button><button onclick="forget12('+i+')">보관 삭제</button></div>'});$('panel').appendChild(p)};
+
+/* Long-session save budget: keep recent transactions and archive exact category totals. */
+function compactLedger12(){if(!S.ledgerArchive)S.ledgerArchive={count:0,totals:{},receipts:{}};if(S.ledger.length>1024){var old=S.ledger.splice(0,S.ledger.length-1024);old.forEach(function(t){var a=S.ledgerArchive;a.count++;a.totals[t.cat]=(a.totals[t.cat]||0)+t.amount;if(t.explicit||!/^t[0-9]+-/.test(t.id)&&!/^v12-/.test(t.id))a.receipts[t.id]=true})}}
+transaction=function(cat,amount,note,id){compactLedger12();if(id&&(S.ledgerArchive.receipts[id]||S.ledger.some(function(t){return t.id===id})))return false;S.transactionSequence=(S.transactionSequence||0)+1;S.cash+=amount;S.ledger.push({id:id||'v12-'+S.transactionSequence,explicit:!!id,tick:S.tick,month:S.month,cat:cat,amount:amount,note:note});if(S.period[cat]!==undefined)S.period[cat]+=Math.abs(amount);compactLedger12();return true};
+compactLedger12();var compactLoad12=load;load=function(){var n=compactLoad12();compactLedger12();return n};
+var financeArchive12=panelFinance;panelFinance=function(){financeArchive12();var p=document.createElement('small');p.textContent='최근 거래는 최대 1024건 보관합니다. 이전 '+(S.ledgerArchive?S.ledgerArchive.count:0)+'건은 항목별 합계로 저장됩니다. 결산서는 최근 24개월을 보관합니다.';$('panel').appendChild(p)};
+window.Lakeside.load=load;
+
+/* Inspection-only editing must not silently close a previously certified ride. */
+var editingResume12=false;
+function resumeInspection12(){var r=S.rides.find(function(r){return r.type==='coaster'});if(editingResume12&&r&&S.coasterOpen&&S.testVersion===S.version&&sameTrack()&&!testing&&accessible(r)){r.open=true;toast('설계를 바꾸지 않아 기존 시험 기록으로 운영을 재개합니다.')}editingResume12=false}
+var closeInspection12=closePanel;closePanel=function(){if(mode==='track')resumeInspection12();closeInspection12()};
+var tabInspection12=tab;tab=function(k){var r=S.rides.find(function(r){return r.type==='coaster'});if(k==='track'&&mode!=='track')editingResume12=!!(r&&r.open);if(mode==='track'&&k!=='track')resumeInspection12();tabInspection12(k);if(k==='track'&&mode!=='track')resumeInspection12()};
 </script></body></html>
